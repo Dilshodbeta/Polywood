@@ -3278,7 +3278,7 @@ var xtbP=[{key:`wall`,label:`Devor turi`,group:`Quti`,type:`select`,options:[{va
 {key:`step`,label:`Qavat tishi chuqurligi`,group:`Shakl`,type:`number`,unit:`%`,min:15,max:60,step:1,help:`Qavatlar orasidagi o‘yiq: keyingi qavat qanchalik ichkariga kirib boshlanadi (foizda).`},
 {key:`trunkW`,label:`Tana eni`,group:`Shakl`,type:`number`,unit:`mm`,min:25,max:140,step:1},
 {key:`trunkH`,label:`Tana balandligi`,group:`Shakl`,type:`number`,unit:`mm`,min:18,max:120,step:1},
-{key:`depth`,label:`Quti chuqurligi (old–orqa)`,group:`Quti`,type:`number`,unit:`mm`,min:30,max:150,step:1,help:`Old va orqa panellar orasidagi umumiy qalinlik. Egiluvchan devor eni = chuqurlik − 2 × faner.`},
+{key:`depth`,label:`Quti chuqurligi (old–orqa)`,group:`Quti`,type:`number`,unit:`mm`,min:30,max:150,step:1,help:`Old va orqa panellar orasidagi umumiy qalinlik. Devor eni = chuqurlik − 3 × faner.`},
 {key:`radius`,label:`Burchaklar radiusi`,group:`Quti`,type:`number`,unit:`mm`,min:5,max:30,step:.5,help:`Archa burchaklari shu radius bilan yumaloqlanadi — devor shu joylarda egiladi. 3 mm faner uchun 8–12 mm qulay.`},
 {key:`pitch`,label:`Egiluvchan kesiklar qadami`,group:`Quti`,type:`number`,unit:`mm`,min:1,max:3,step:.1,help:`Kichik qadam — oson egiladi, lekin mo‘rtroq. 3 mm faner uchun 1,4–1,8 mm.`},
 {key:`stand`,label:`Tagkursi`,group:`Bezak`,type:`bool`,help:`Archa tanasi kiradigan uyachali ikki qavatli tagkursi — quti tik turadi.`},
@@ -3296,7 +3296,7 @@ function xtbG(e){
  let t=j(e,`thickness`),cl=e.slotClearance!=null?+e.slotClearance:.1,H=Math.max(120,+e.treeH||300),W=Math.max(80,+e.treeW||220),n=Math.max(2,Math.min(6,Math.round(+e.tiers||3))),
   tw=Math.max(20,Math.min(W*.6,+e.trunkW||50)),th=Math.max(14,Math.min(H*.3,+e.trunkH||35)),D=Math.max(24,+e.depth||60),tp=Math.max(.2,Math.min(.9,(+e.taper||50)/100)),stp=Math.max(.1,Math.min(.7,(+e.step||42)/100)),
   R0=Math.max(t+5,+e.radius||9),pch=Math.max(.8,+e.pitch||1.6),stand=e.stand!==!1,star=e.star!==!1,balls=e.balls!==!1,gar=e.garland!==!1,txt=String(e.text==null?`2027`:e.text),
-  Hb=D-2*t,Yb=stand?t:0,PI=Math.PI,parts=[],ord=0,CK=[],base={thickness:t,material:`plywood`,look:`sand`},U2=(a,b)=>de(`union`,a,b),D2=(a,b)=>de(`difference`,a,b);
+  Hb=D-3*t,rw=3,Yb=stand?t:0,PI=Math.PI,parts=[],ord=0,CK=[],base={thickness:t,material:`plywood`,look:`sand`},U2=(a,b)=>de(`union`,a,b),D2=(a,b)=>de(`difference`,a,b);
  let push=(id,name,group,regs,eng,pl,ex,st,info,extra)=>parts.push({...base,id,name,group,regions:regs.map(r=>Array.isArray(r)?{outer:r,holes:[]}:r).map(r=>({outer:plCcw(r.outer),holes:(r.holes||[]).map(h=>plCcw(h))})),engraveLines:eng||[],placement:pl,explode:ex,stage:st,order:ord++,info:info||[],...(extra||{})});
  let free=(pos,ex,ey,ez)=>({kind:`free`,ex:ex||[1,0,0],ey:ey||[0,1,0],ez:ez||[0,0,1],pos});
  // ===== ARCHA SHAKLI (lokal: x — eni, y — balandlik, 0 — tana tagida), CCW
@@ -3316,7 +3316,7 @@ function xtbG(e){
  // d — ichkariga siljish
  let elLen=(q,d)=>q.k===`L`?len(sub(q.b,q.a)):Math.abs(q.sw)*(q.cv?q.r-d:q.r+d);
  let elPt=(q,d,u)=>{if(q.k===`L`)return[q.a[0]+(q.b[0]-q.a[0])*u+q.n[0]*d,q.a[1]+(q.b[1]-q.a[1])*u+q.n[1]*d];let rr=Math.max(.3,q.cv?q.r-d:q.r+d),an=q.a0+q.sw*u;return[q.c[0]+rr*Math.cos(an),q.c[1]+rr*Math.sin(an)]};
- let SW=e.wall===`straight`,eb=2.5,Ltab=Math.min(14,Math.max(8,Hb*.3)),SLOTS=[],AENG=[],O0,O1,WSUM=``,GJ=0;
+ let SW=e.wall===`straight`,eb=2.5,Ltab=Math.min(14,Math.max(8,Hb*.3)),SLOTS=[],AENG=[],O0,O1,ORI,WSUM=``,GJ=0;
  let outline=d=>{let o=[];EL.forEach(q=>{if(q.k===`L`)o.push(elPt(q,d,0));else{let m=Math.max(2,Math.ceil(Math.abs(q.sw)/(PI/36)));for(let s=0;s<m;s++)o.push(elPt(q,d,s/m))}});return o.map(p=>F(p[0],p[1]))};
  if(!SW){let dc=eb+t/2,minR=Math.min(...cor.map(c=>c.cv?c.r-dc:c.r+dc)),minCv=Math.min(...cor.filter(c=>c.cv).map(c=>c.r));
  // markaziy chiziq (devor o'qi) — d = t/2
@@ -3339,32 +3339,32 @@ function xtbG(e){
   let sc=Lt/c;for(let i=0;i<cum.length;i++)cum[i]*=sc}
  for(let k2=0;k2<np;k2++){let sa=J[k2],sb=k2+1<np?J[k2+1]:J[0]+Lt,ln=sb-sa,ym=Hb/2;
   let base0=[te(0,0,ln,Hb)],add=[];
-  [...tabs,...tabs.map(x=>x+Lt)].forEach(x=>{if(x>sa+mz&&x<sb-mz)add.push(te(x-sa-Ltab/2,-t,x-sa+Ltab/2,.01))});
+  [...tabs,...tabs.map(x=>x+Lt)].forEach(x=>{if(x>sa+mz&&x<sb-mz)add.push(te(x-sa-Ltab/2,-t,x-sa+Ltab/2,.01),te(x-sa-Ltab/2,Hb-.01,x-sa+Ltab/2,Hb+t))});
   add.push([F(ln-.01,ym-nw/2),F(ln+kd,ym-hw/2),F(ln+kd,ym+hw/2),F(ln-.01,ym+nw/2)]);
   let r=U2(base0,add);r=D2(r,[[F(-1,ym-nw/2),F(0,ym-nw/2),F(kd,ym-hw/2),F(kd,ym+hw/2),F(0,ym+nw/2),F(-1,ym+nw/2)]]);
   let CLn=[],bb=Math.min(3,Hb*.08);
   ZN.forEach(([a,b])=>{let z0=Math.max(a,sa+kd+2),z1=Math.min(b,sb-2);if(z1<=z0)return;
    let m=Math.max(2,Math.round((z1-z0)/pch)),st=(z1-z0)/m;for(let q=0;q<=m;q++){let x=z0+q*st-sa;if(q%2===0){CLn.push([F(x,-.3),F(x,Hb/2-bb/2)],[F(x,Hb/2+bb/2),F(x,Hb+.3)])}else CLn.push([F(x,bb),F(x,Hb-bb)])}});
   let fl=[];for(let x=0;x<ln+.01;x+=3){let x1=Math.min(ln+kd,x+3);fl.push({outer:plCcw([F(x,0),F(x1,0),F(x1,Hb),F(x,Hb)]),holes:[]})}
-  [...tabs,...tabs.map(x=>x+Lt)].forEach(x=>{if(x>sa+mz&&x<sb-mz)fl.push({outer:plCcw(te(x-sa-Ltab/2,-t,x-sa+Ltab/2,0)),holes:[]})});
+  [...tabs,...tabs.map(x=>x+Lt)].forEach(x=>{if(x>sa+mz&&x<sb-mz)fl.push({outer:plCcw(te(x-sa-Ltab/2,-t,x-sa+Ltab/2,0)),holes:[]},{outer:plCcw(te(x-sa-Ltab/2,Hb,x-sa+Ltab/2,Hb+t)),holes:[]})});
   let pl={kind:`path`,path,cum,s0:sa,z0:-D/2+t,flat:fl};
   push(`E${k2+1}`,`Egiluvchan devor ${k2+1}`,`02 Egiluvchan devor`,r,[],pl,[0,0,0],1,[{label:`O‘lcham`,value:`${G(ln+kd,1)} × ${G(Hb+t,1)} mm`},{label:`Egiluvchan zonalar`,value:`${CLn.length?`qadam ${G(pch,2)} mm`:`yo‘q`}`},{label:`Ulanish`,value:`uchidagi «qaldirg‘och dum» keyingi bo‘lak o‘yig‘iga kiradi`}],{cutLines:CLn})}
  CK.push({label:`Egiluvchan devor`,ok:!0,detail:`umumiy uzunligi ${G(Lt,1)} mm, eni ${G(Hb,1)} mm — ${np} bo‘lak, ${tabs.length} ta tilcha`});
  CK.push({label:`Egilish radiusi`,ok:minR>=4.5,detail:minR>=4.5?`eng kichik egilish radiusi ${G(minR,1)} mm — 3 mm faner kesiklar bilan egiladi`:`eng kichik radius ${G(minR,1)} mm — juda keskin, «Burchaklar radiusi»ni oshiring yoki qavat tishini kamaytiring`});
 
  SLOTS=tabs.map(x=>{let p=at(x).p,u=tang(x),nn=[-u[1],u[0]],a=(Ltab+cl)/2,b=(t+cl)/2;return[F(p[0]-u[0]*a-nn[0]*b,p[1]-u[1]*a-nn[1]*b),F(p[0]+u[0]*a-nn[0]*b,p[1]+u[1]*a-nn[1]*b),F(p[0]+u[0]*a+nn[0]*b,p[1]+u[1]*a+nn[1]*b),F(p[0]-u[0]*a+nn[0]*b,p[1]-u[1]*a+nn[1]*b)]});
- O0=outline(0);O1=outline(eb+t+.25);WSUM=`egiluvchan, ${np} bo‘lak, ${G(Lt,0)} mm`;GJ=np+tabs.length}
+ O0=outline(0);O1=outline(eb+t+rw+.25);ORI=outline(eb+t+rw);WSUM=`egiluvchan, ${np} bo‘lak, ${G(Lt,0)} mm`;GJ=np+tabs.length}
  else{
  // ===== TO'G'RI DEVORLAR: o'tkir uchlar kesiladi (faset), har qirraga alohida devor
  let fl=Math.max(16,5*t),Pt=[];P.forEach((p,i)=>{let{u,v,ph}=VI[i];if(ph>1.66){let c=fl/(2*Math.cos(ph/2));Pt.push([p[0]-u[0]*c,p[1]-u[1]*c],[p[0]+v[0]*c,p[1]+v[1]*c])}else Pt.push(p)});
  let M=Pt.length,ED=Pt.map((a,i)=>{let b=Pt[(i+1)%M],d=nrm(sub(b,a));return{a,b,d,n:[-d[1],d[0]]}});
  let isx=(i,oi,k,ok)=>{let A=ED[i],B=ED[k],p=[A.a[0]+A.n[0]*oi,A.a[1]+A.n[1]*oi],q=[B.a[0]+B.n[0]*ok,B.a[1]+B.n[1]*ok],den=crs(A.d,B.d);if(Math.abs(den)<1e-9)return[(p[0]+q[0])/2,(p[1]+q[1])/2];let tt=crs(sub(q,p),B.d)/den;return[p[0]+A.d[0]*tt,p[1]+A.d[1]*tt]};
  let offP=o=>Pt.map((_,k)=>isx((k-1+M)%M,o,k,o));
- O0=Pt.map(p=>F(p[0],p[1]));O1=offP(eb+t+.25).map(p=>F(p[0],p[1]));
+ O0=Pt.map(p=>F(p[0],p[1]));O1=offP(eb+t+rw+.25).map(p=>F(p[0],p[1]));ORI=offP(eb+t+rw).map(p=>F(p[0],p[1]));
  let S=[],E=[];for(let k=0;k<M;k++){let a=(k-1+M)%M,ph=Math.atan2(crs(ED[a].d,ED[k].d),dt(ED[a].d,ED[k].d));if(ph>0){E[a]=isx(a,eb,k,eb);S[k]=isx(k,eb,a,eb+t)}else{E[a]=S[k]=isx(a,eb,k,eb)}}
  let nW=0,mn=1e9,Ltot=0;
  for(let i=0;i<M;i++){let q=ED[i],Li=dt(sub(E[i],S[i]),q.d);if(Li<3){CK.push({label:`Devor ${i+1}`,ok:!1,detail:`juda qisqa (${G(Li,1)} mm) — o‘lchamlarni o‘zgartiring`});continue}
-  nW++;mn=Math.min(mn,Li);Ltot+=Li;let S0=[S[i][0]+q.n[0]*t/2,S[i][1]+q.n[1]*t/2],xs=Li>=3*Ltab+50?[Li*.27,Li*.73]:Li>=Ltab+12?[Li/2]:[],add=xs.map(x=>te(x-Ltab/2,-t,x+Ltab/2,.01));
+  nW++;mn=Math.min(mn,Li);Ltot+=Li;let S0=[S[i][0]+q.n[0]*t/2,S[i][1]+q.n[1]*t/2],xs=Li>=3*Ltab+50?[Li*.27,Li*.73]:Li>=Ltab+12?[Li/2]:[],add=xs.flatMap(x=>[te(x-Ltab/2,-t,x+Ltab/2,.01),te(x-Ltab/2,Hb-.01,x+Ltab/2,Hb+t)]);
   xs.forEach(x=>{let p=[S0[0]+q.d[0]*x,S0[1]+q.d[1]*x],u=q.d,nn=q.n,a=(Ltab+cl)/2,b=(t+cl)/2;SLOTS.push([F(p[0]-u[0]*a-nn[0]*b,p[1]-u[1]*a-nn[1]*b),F(p[0]+u[0]*a-nn[0]*b,p[1]+u[1]*a-nn[1]*b),F(p[0]+u[0]*a+nn[0]*b,p[1]+u[1]*a+nn[1]*b),F(p[0]-u[0]*a+nn[0]*b,p[1]-u[1]*a+nn[1]*b)])});
   let num=String(nW),hN=Math.min(7,Hb*.25,Li*.5),eW=Li>=8?ssrText(num,Li/2,Hb/2,hN,Li-3):[],r=add.length?U2([te(0,0,Li,Hb)],add):[te(0,0,Li,Hb)];
   let mid=[S0[0]+q.d[0]*Li/2+q.n[0]*(t/2+6),S0[1]+q.d[1]*Li/2+q.n[1]*(t/2+6)];if(Li>=16)AENG.push(...ssrText(num,mid[0],mid[1],Math.min(6,Li*.4),Li-2));
@@ -3385,7 +3385,8 @@ function xtbG(e){
  if(!balls)ballPos.forEach(([x,y])=>{eng.push(circ(x,y,rb,28));eng.push(circ(x,y+rb+1.2,1.2,10))});
  if(txt&&ssrText)eng.push(...ssrText(txt,0,th*.5,Math.min(13,th*.42),tw-2*t-6));
  push(`Q1`,`Qopqoq — old panel`,`03 Qopqoq`,[O0],eng,free([0,Yb,D/2-t/2]),[0,0,70],2,[{label:`O‘lcham`,value:`${G(Wa,1)} × ${G(Ha,1)} mm`},{label:`Gravyura`,value:`gulchambar${balls?``:`, sharlar`}${txt?`, «${txt}»`:``}`}]);
- {let dl=eb+t+.25;push(`Q2`,`Qopqoq ichki hoshiyasi`,`03 Qopqoq`,[O1],[],free([0,Yb,D/2-3*t/2]),[0,0,50],2,[{label:`Vazifasi`,value:`qopqoq ostiga yopishtiriladi, devor ichiga kirib qopqoqni ushlaydi (zazor ${G(.25,2)} mm)`}])}
+ {let dl=eb+t+.25;push(`Q2`,`Qopqoq ichki hoshiyasi`,`03 Qopqoq`,[O1],[],free([0,Yb,D/2-3*t/2]),[0,0,50],2,[{label:`Vazifasi`,value:`qopqoq ostiga yopishtiriladi, old rama teshigiga kirib qopqoqni joyida ushlaydi (zazor ${G(.25,2)} mm)`}])}
+ push(`R1`,`Old rama`,`02 Devor`,D2([O0],[ORI,...SLOTS]),[],free([0,Yb,D/2-3*t/2]),[0,0,30],1,[{label:`Vazifasi`,value:`devorning old tilchalari kiradi va yelimlanadi — devor ikki tomondan mahkam turadi, shakli o‘zgarmaydi`},{label:`Hoshiya eni`,value:`${G(eb+t+rw,1)} mm`}]);
  // ===== YULDUZ VA SHARLAR
  if(star){let Rs=Math.max(14,Math.min(34,W*.14)),ri=Rs*.45,cy=H-Rs*.3,st=(r1,r2)=>{let o=[];for(let q=0;q<10;q++){let a=PI/2+q*PI/5,r=q%2?r2:r1;o.push(F(r*Math.cos(a),cy+r*Math.sin(a)))}return o},
    e2=[[...st(Rs*.62,ri*.62),st(Rs*.62,ri*.62)[0]]];
@@ -3404,8 +3405,8 @@ function xtbG(e){
  CK.unshift({label:`List o‘lchami`,ok:fit,detail:fit?`panel ${G(W,0)} × ${G(H,0)} mm listga sig‘adi`:`panel ${G(W,0)} × ${G(H,0)} mm ${sw} × ${sh} listga sig‘maydi — kichraytiring`});
  CK.push({label:`Tirqishlar`,ok:!0,detail:`tirqish eni ${G(t+cl,2)} mm (faner ${G(t,2)} + zazor ${G(cl,2)})`},{label:`Ichki hajm`,ok:!0,detail:`taxminan ${G(Math.abs(O0.reduce((a,p,i)=>{let b=O0[(i+1)%O0.length];return a+p.x*b.y-b.x*p.y},0))/2*Hb/1e6,2)} litr — shirinlik va kichik sovg‘alar uchun`});
  let st=[{stage:0,title:`1. Orqa panel`,text:`Orqa panelni tekis joyga yotqizing (tirqishlari yuqoriga qaragan). Kesilgan detallarning qurumini nam latta bilan arting.`},
-  {stage:1,title:SW?`2. Devorlar`:`2. Egiluvchan devor`,text:SW?`Devorlarni orqa paneldagi raqamlar bo‘yicha joylang: har bir devor ichki tomonidagi raqam orqa paneldagi shu raqam yonidagi qirraga mos. Tilchalarni tirqishlarga kiriting, tashqi burchaklarda bir devor ikkinchisining uchini yopib turadi. Raqamsiz qirralar — archa uchlaridagi qisqa kesiklar: ularga eng qisqa devorlar tushadi. Burchaklarga va tilchalarga PVA surting, rezina yoki skotch bilan qurigunicha ushlang.`:`Devor bo‘laklarini egiluvchan joylaridan sekin egib, archa chetiga moslang. Tilchalarni orqa panel tirqishlariga kiriting, bo‘laklarni «qaldirg‘och dum» ulanishi bilan bir-biriga ulang. Ichki burchaklarda devor ichkariga, tashqi burchaklarda tashqariga egiladi. Tilchalarga PVA surting.`},
-  {stage:2,title:`3. Qopqoq`,text:`Ichki hoshiyani qopqoq ostiga markazlab yopishtiring (chetlaridan bir xil ${G(eb+t+.25,1)} mm qolsin). Qurigach qopqoqni devor ichiga kiygizib yoping — u ishqalanish bilan turadi.`},
+  {stage:1,title:SW?`2. Devorlar`:`2. Egiluvchan devor`,text:SW?`Devorlarni orqa paneldagi raqamlar bo‘yicha joylang: har bir devor ichki tomonidagi raqam orqa paneldagi shu raqam yonidagi qirraga mos. Tilchalarni tirqishlarga kiriting, tashqi burchaklarda bir devor ikkinchisining uchini yopib turadi. Raqamsiz qirralar — archa uchlaridagi qisqa kesiklar: ularga eng qisqa devorlar tushadi. Burchaklarga va tilchalarga PVA surting, rezina yoki skotch bilan qurigunicha ushlang. Darhol old ramani (R1) devorning yuqori tilchalariga kiygizib yopishtiring va ustiga yuk qo‘ying — devor ikki tomondan tirqishlarga o‘tirib, yelim qurigunicha shakli o‘zgarmaydi.`:`Devor bo‘laklarini egiluvchan joylaridan sekin egib, archa chetiga moslang. Tilchalarni orqa panel tirqishlariga kiriting, bo‘laklarni «qaldirg‘och dum» ulanishi bilan bir-biriga ulang. Ichki burchaklarda devor ichkariga, tashqi burchaklarda tashqariga egiladi. Tilchalarga PVA surting. Darhol old ramani (R1) devorning yuqori tilchalariga kiygizib yopishtiring va ustiga yuk qo‘ying — devor ikki tomondan tirqishlarga o‘tirib, yelim qurigunicha shakli o‘zgarmaydi.`},
+  {stage:2,title:`3. Qopqoq`,text:`Ichki hoshiyani qopqoq ostiga markazlab yopishtiring (chetlaridan bir xil ${G(eb+t+rw+.25,1)} mm qolsin). Qurigach qopqoqni old rama ustiga qo‘ying — hoshiya rama teshigiga kirib, qopqoq surilmaydi.`},
   {stage:3,title:`4. Bezaklar`,text:`${star?`Yulduzlarni qopqoq va orqa panel cho‘qqisiga yopishtiring — old yulduz qopqoqni ochishda tutqich bo‘ladi. `:``}${balls?`Sharlarni gulchambar ostidagi joylarga yopishtiring; xohlasangiz akril bo‘yoq bilan bo‘yang.`:``}`},
   ...(stand?[{stage:4,title:`5. Tagkursi`,text:`Ikki uyachali qatlamni taglik ustiga ketma-ket yopishtiring. Archani tanasi bilan uyachaga tik qo‘ying.`}]:[])];
  return{parts,steps:st,drawings:[],summary:[{label:`Model`,value:`Archa shaklidagi sovg‘a qutisi — ${n} qavat`},{label:`Umumiy o‘lcham`,value:`${G(Wa,0)} × ${G(Ha+Yb*3,0)} × ${G(D,0)} mm`},{label:`Devor`,value:WSUM}],checks:CK,
