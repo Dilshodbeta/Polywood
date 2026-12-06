@@ -3473,6 +3473,8 @@ function bltG(e){
   let wg=leaf([.04,-.2],[1,.26],.11,.13,.25,1.3);WING.push(wg.poly);FAM.push(ax(0,wg.axis));tip=[.88*S,.22*S];
   ENG.push(...[-1,1].map(s2=>{let o=[];for(let i=0;i<=12;i++){let a=2*PI*i/12;o.push(F(s2*.03*S+.011*S*Math.cos(a),.0+.011*S*Math.sin(a)))}return o}))}
  Tg=sc(fig===`swallow`?[0,-.02]:fig===`plane`?[0,-.035]:[0,0]);
+ {let W0=WING.find(w=>pip(tip,w))||WING[0],cx=W0.reduce((a,p)=>a+p[0],0)/W0.length,cy=W0.reduce((a,p)=>a+p[1],0)/W0.length,dr=nrm(sub([cx,cy],tip)),hx=(t+cl)/2+2.2,hy=(10+cl)/2+2.2,good=q=>[[-hx,-hy],[hx,-hy],[hx,hy],[-hx,hy],[0,-hy],[0,hy],[-hx,0],[hx,0]].every(([a,b])=>{let c=[q[0]+a,q[1]+b];return pip(c,W0)&&dpl(c,W0)>=1});
+  for(let i=0;i<80&&!good(tip);i++)tip=[tip[0]+dr[0]*1.5,tip[1]+dr[1]*1.5]}
  // --- qanotlarni oldinga/orqaga surib, kerakli yuk nisbatiga moslash (tez hisob, o'yiqsiz)
  let qa=(rs)=>{let A0=0,cy=0;rs.forEach(r=>[r.outer,...(r.holes||[])].forEach((P,hi)=>{let a=0,y=0;for(let i=0;i<P.length;i++){let p=P[i],q=P[(i+1)%P.length],c=p.x*q.y-q.x*p.y;a+=c;y+=(p.y+q.y)*c}if(!a)return;let s2=(hi?-1:1)*Math.sign(a);A0+=s2*a/2;cy+=s2*y/6}));return{A:A0,y:cy/A0}};
  let shW=(pl,d)=>pl.map(p=>[p[0],p[1]+d]),rat=d=>{let ws2=WING.map(w=>shW(w,d)),sh=[...BODY,...ws2,...ws2.map(mir)].map(pl=>pl.map(p=>F(p[0],p[1]))),r=qa(U2([sh[0]],sh.slice(1))),ty=tip[1]+d;return(Tg[1]-r.y)/(2*(ty-Tg[1]))};
@@ -3480,11 +3482,12 @@ function bltG(e){
  WING=WING.map(w=>shW(w,dY));FAM=FAM.map(f=>f.k===`off`?{...f,axis:shW(f.axis,dY)}:{...f,c:[f.c[0],f.c[1]+dY]});tip=[tip[0],tip[1]+dY];ENG.push(...ENGW.map(l=>l.map(p=>F(p.x,p.y+dY))));
  // ===== PLASTINA: birlashtirish, o'yiqlar
  let WALL=[...WING,...WING.map(mir)],SH=[...BODY,...WALL];
- let toF=pl=>pl.map(p=>F(p[0],p[1])),plate=U2([toF(SH[0])],SH.slice(1).map(toF)),outer=plate.map(r=>r.outer.map(p=>[p.x,p.y])),Lp=14,pr=2.4;
- let tips=[tip,[-tip[0],tip[1]]],excl=[[Tg,9],...tips.map(p=>[p,Lp/2+5])];
+ let toF=pl=>pl.map(p=>F(p[0],p[1])),plate=U2([toF(SH[0])],SH.slice(1).map(toF)),outer=plate.map(r=>r.outer.map(p=>[p.x,p.y])),Lp=10,pr=2.4;
+  let tips=[tip,[-tip[0],tip[1]]],excl=[[Tg,9],...tips.map(p=>[p,Lp/2+5])];
  let ok=(q,own)=>{let m=rib+sw/2;if(!outer.some(o=>pip(q,o)))return!1;if(outer.some(o=>dpl(q,o)<m))return!1;let O=WING[own];if(!pip(q,O)||dpl(q,O)<m)return!1;
    for(let i=0;i<SH.length;i++){if(SH[i]===O)continue;if(pip(q,SH[i])||dpl(q,SH[i])<m)return!1}for(let[c,r]of excl)if(len(sub(q,c))<r+sw/2+rib)return!1;return!0};
- let slotPoly=pl=>{let n=pl.length;if(n<2)return null;let L=[],R=[],h=sw/2;for(let i=0;i<n;i++){let q=pl[Math.min(n-1,i+1)],pp=pl[Math.max(0,i-1)],tg=nrm(sub(q,pp));L.push([pl[i][0]-tg[1]*h,pl[i][1]+tg[0]*h]);R.push([pl[i][0]+tg[1]*h,pl[i][1]-tg[0]*h])}
+ let rdp=(P,eps)=>{if(P.length<3)return P;let a=P[0],b=P[P.length-1],mi=0,md=0;for(let i=1;i<P.length-1;i++){let d=dseg(P[i],a,b);if(d>md){md=d;mi=i}}return md>eps?[...rdp(P.slice(0,mi+1),eps).slice(0,-1),...rdp(P.slice(mi),eps)]:[a,b]};
+ let slotPoly=pl1=>{let pl0=rdp(pl1,.15),pl=[pl0[0]];for(let i=1;i<pl0.length;i++){let q=pl0[i],l=pl[pl.length-1];if(len(sub(q,l))<.5)continue;if(pl.length>1){let d0=nrm(sub(l,pl[pl.length-2])),d1=nrm(sub(q,l));if(d0[0]*d1[0]+d0[1]*d1[1]<.75)continue}pl.push(q)}let n=pl.length;if(n<2)return null;let L=[],R=[],h=sw/2;for(let i=0;i<n;i++){let q=pl[Math.min(n-1,i+1)],pp=pl[Math.max(0,i-1)],tg=nrm(sub(q,pp));L.push([pl[i][0]-tg[1]*h,pl[i][1]+tg[0]*h]);R.push([pl[i][0]+tg[1]*h,pl[i][1]-tg[0]*h])}
    let cap=(c,tg,s2)=>{let o=[],a0=Math.atan2(tg[1],tg[0]);for(let k2=1;k2<8;k2++){let a=a0+s2*(PI/2-k2*PI/8);o.push([c[0]+h*Math.cos(a),c[1]+h*Math.sin(a)])}return o};
    let te2=nrm(sub(pl[n-1],pl[n-2])),ts=nrm(sub(pl[1],pl[0]));return[...L,...cap(pl[n-1],te2,1),...R.reverse(),...cap(pl[0],[-ts[0],-ts[1]],1)]};
  let runs=(pts,own,seg)=>{let out=[],cur=[];let fl=()=>{if(cur.length>1){let L=0;for(let i=1;i<cur.length;i++)L+=len(sub(cur[i],cur[i-1]));if(L>=sw+2){if(seg){let acc=0,pc=[cur[0]];for(let i=1;i<cur.length;i++){acc+=len(sub(cur[i],cur[i-1]));pc.push(cur[i]);if(acc>=seg){out.push(pc);pc=[];acc=0;let gap=0;while(i+1<cur.length&&gap<sw+rib){gap+=len(sub(cur[i+1],cur[i]));i++}pc=[cur[i]]}}if(pc.length>1){let L2=0;for(let i=1;i<pc.length;i++)L2+=len(sub(pc[i],pc[i-1]));if(L2>=sw)out.push(pc)}}else out.push(cur)}}cur=[]};
@@ -3510,7 +3513,7 @@ function bltG(e){
  // ===== 3D va detallar
  let Y0=2*t,top=Y0+Hp;
  let bx=body.flatMap(r=>r.outer.map(p=>p.x)),by=body.flatMap(r=>r.outer.map(p=>p.y)),bw=Math.max(...bx)-Math.min(...bx),bh=Math.max(...by)-Math.min(...by);
- push(`F1`,`${name} — asosiy plastina`,`01 Figura`,body,fig===`butterfly`?[...ENG,...ENG.map(l=>l.map(p=>F(-p.x,p.y)))]:ENG,free([-Px,top+t/2,Py],[1,0,0],[0,0,-1],[0,1,0]),[0,60,0],0,
+ push(`F1`,`${name} — asosiy plastina`,`01 Figura`,body,(()=>{let EE=fig===`butterfly`?[...ENG,...ENG.map(l=>l.map(p=>F(-p.x,p.y)))]:ENG,HH=[...SLall,...tsl],m=sw*.5+1.2,bad=q=>HH.some(h=>pip(q,h)||dpl(q,h)<1.2),o=[];EE.forEach(l=>{let d=[];for(let i=0;i<l.length;i++){let a=l[i],b=l[i+1];d.push(a);if(b){let n=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/1);for(let k2=1;k2<n;k2++)d.push(F(a.x+(b.x-a.x)*k2/n,a.y+(b.y-a.y)*k2/n))}}let cur=[];d.forEach(q=>{if(bad([q.x,q.y])){if(cur.length>1)o.push(cur);cur=[]}else cur.push(q)});if(cur.length>1)o.push(cur)});return o})(),free([-Px,top+t/2,Py],[1,0,0],[0,0,-1],[0,1,0]),[0,60,0],0,
   [{label:`O‘lcham`,value:`${G(bw,1)} × ${G(bh,1)} mm`},{label:`Tayanch teshigi`,value:`Ø ${G(2*pr,1)} mm — ustun uchi shu teshikka kiradi`},{label:`Og‘irlik markazi`,value:`ustun uchidan ${G(hst,1)} mm pastda`}]);
  tips.forEach((p,i)=>push(`Y${i+1}`,`Muvozanat yuki ${i?`(chap)`:`(o‘ng)`}`,`02 Muvozanat yuklari`,PR,[],free([p[0]-Px,top,Py-p[1]],[0,0,-1],[0,1,0],[1,0,0]),[0,-30,0],1,
   [{label:`Disk`,value:`Ø ${G(2*Rd,1)} mm, osilish ${G(Hs,0)} mm`},{label:`O‘rnatish`,value:`tilchasi qanot uchidagi tirqishga pastdan kiradi, yelka plastina ostiga yopishtiriladi`}]));
