@@ -3420,8 +3420,9 @@ var bltP=[{key:`figure`,label:`Figura`,group:`Figura`,type:`select`,options:[{va
 {key:`rib`,label:`O‘yiqlar orasidagi tasma`,group:`Figura`,type:`number`,unit:`mm`,min:2.5,max:10,step:.5,help:`O‘yiqlar orasida qoladigan yog‘och eni. 3 mm faner uchun kamida 3 mm.`},
 {key:`postH`,label:`Ustun balandligi`,group:`Ustun`,type:`number`,unit:`mm`,min:80,max:300,step:1},
 {key:`weight`,label:`Muvozanat yuki turi`,group:`Muvozanat`,type:`select`,options:[{value:`layer`,label:`Qanot uchiga yopishtiriladigan qatlam`},{value:`pend`,label:`Osma disk (eng barqaror)`}],help:`Qatlam — qanot uchi shaklidagi bo‘lak plastina ostiga yopishtiriladi, tayanch esa boshdagi qalpoqcha ichida ko‘tariladi. Osma disk — og‘irlik ancha pastda, figura eng barqaror turadi.`},
+{key:`mount`,label:`Ustunga birikish`,group:`Muvozanat`,type:`select`,options:[{value:`fixed`,label:`Mahkam (tilcha bosh tirqishiga yelimlanadi)`},{value:`balance`,label:`Erkin (igna uchida tebranadi)`}],help:`Mahkam — figura ustunga qotiriladi, tushib ketmaydi. Erkin — figura igna uchida turadi va turtilsa tebranadi.`},
 {key:`pendH`,label:`Muvozanat yukining osilish chuqurligi`,group:`Muvozanat`,type:`number`,unit:`mm`,min:15,max:80,step:1,help:`Qanot uchlaridagi osma yuk qanchalik pastda bo‘lsa, figura shunchalik barqaror turadi.`}],
-bltD={...A,figure:`dragonfly`,weight:`layer`,thickness:3,slotClearance:.1,sheetWidth:590,sheetHeight:390,span:300,openwork:!0,slotW:4,rib:3.5,postH:150,pendH:40},bltPA=[...bltP,...k],
+bltD={...A,figure:`dragonfly`,weight:`layer`,mount:`fixed`,thickness:3,slotClearance:.1,sheetWidth:590,sheetHeight:390,span:300,openwork:!0,slotW:4,rib:3.5,postH:150,pendH:40},bltPA=[...bltP,...k],
 bltPre=[{name:`Ninachi`,hint:`klassik`,values:{figure:`dragonfly`,span:300}},{name:`Kapalak`,hint:`ajurli qanotlar`,values:{figure:`butterfly`,span:300}},{name:`Samolyot`,hint:`oldinga qaragan qanot`,values:{figure:`plane`,span:320}},{name:`Sun’iy yo‘ldosh`,hint:`quyosh panellari`,values:{figure:`satellite`,span:320}},{name:`Qaldirg‘och`,hint:`o‘roqsimon qanot`,values:{figure:`swallow`,span:320}}];
 function bltG(e){
  let t=j(e,`thickness`),cl=e.slotClearance!=null?+e.slotClearance:.1,W=Math.max(120,+e.span||300),S=W/2,fig=e.figure||`dragonfly`,ow=e.openwork!==!1,sw=Math.max(2,+e.slotW||4),rib=Math.max(2.5,+e.rib||3.5),
@@ -3505,8 +3506,8 @@ function bltG(e){
  let Ap=area(body),circP=(c,r,n)=>{let o=[];n=n||32;for(let i=0;i<n;i++){let a=2*PI*i/n;o.push(F(c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)))}return o};
  let PR,Aw,Rd=0,need=0,Rmax=Math.min(45,.15*W),Py,Px=0,zp,hst,nL=0,PATCH=null,Ap2=null,Dc=16,pr2=LAY?3:pr,okW=!0,zc;
  // bosh bo'lagi (tik): plastinadagi tirqishdan o'tadi, pastidan ustun ignasi uchun tirqish — tayanch plastinadan yuqorida
- let HD=null,hB=15,hF=3,headP=()=>{let up=zp+9,cx=-6,rx=12,o=[];for(let i=0;i<=32;i++){let a=PI*i/32;o.push(F(cx+rx*Math.cos(a),t+(up-t)*Math.sin(a)))}
-   return D2(U2([te(-hB,-4,hF,t+.01)],[o]),[te(-1.8,-5,1.8,zp)])};
+ let FIX=e.mount!==`balance`&&e.weight!==`pend`,HD=null,hB=15,hF=3,headP=()=>{let up=zp+9,cx=-6,rx=12,o=[];for(let i=0;i<=32;i++){let a=PI*i/32;o.push(F(cx+rx*Math.cos(a),t+(up-t)*Math.sin(a)))}
+   return D2(U2([te(-hB,-4,hF,t+.01)],[o]),[FIX?te(-(t+cl)/2,-5,(t+cl)/2,zp):te(-1.8,-5,1.8,zp)])};
  if(!LAY){
   let ws=6,shy=4,pend=Rd=>U2([te(-Lp/2,-.01,Lp/2,t)],[te(-Lp/2-4,-shy,Lp/2+4,0),te(-ws/2,-Hs,ws/2,-shy+.01),(()=>{let o=[];for(let i=0;i<40;i++){let a=2*PI*i/40;o.push(F(Rd*Math.cos(a),-Hs-Rd*.6+Rd*Math.sin(a)))}return o})()]);
   need=Ap.A*(Tg[1]-Ap.y)/(2*(tip[1]-Tg[1]));let Rmin=5,fixA=Lp*t+(Lp+8)*shy+ws*Hs;Rd=Math.sqrt(Math.max(0,need-fixA)/PI)*1.04;Rd=Math.max(Rmin,Math.min(Rmax,Rd));
@@ -3522,7 +3523,7 @@ function bltG(e){
   let At=Ap.A+2*nL*Aw.A;Py=(Ap.A*Ap.y+2*nL*Aw.A*Aw.y)/At;zp=10;
   HD=headP();let ha=area(HD),zs=Ap.A*t/2+ha.A*ha.y;for(let i=0;i<nL;i++)zs+=2*Aw.A*(-t/2-i*t);zc=zs/(At+ha.A)}
  let PV=[Px,Py],inMat=outer.some(o=>pip(PV,o))&&!SLall.some(s2=>pip(PV,s2))&&Math.min(...outer.map(o=>dpl(PV,o)))>=pr2+2;
- body=D2(body,LAY?[circP(PV,3.2,24),[F(-(t+cl)/2,Py-hB-.05),F((t+cl)/2,Py-hB-.05),F((t+cl)/2,Py+hF+.05),F(-(t+cl)/2,Py+hF+.05)]]:[circP(PV,pr2,24)]);
+ body=D2(body,LAY?[FIX?[F(-4.1,Py-(t+cl)/2),F(4.1,Py-(t+cl)/2),F(4.1,Py+(t+cl)/2),F(-4.1,Py+(t+cl)/2)]:circP(PV,3.2,24),[F(-(t+cl)/2,Py-hB-.05),F((t+cl)/2,Py-hB-.05),F((t+cl)/2,Py+hF+.05),F(-(t+cl)/2,Py+hF+.05)]]:[circP(PV,pr2,24)]);
  hst=zp-zc;let tilt=Math.atan(1/Math.max(.1,hst))*180/PI;
  // ===== 3D va detallar
  let Y0=2*t,top=Y0+Hp,pb=top-zp;
@@ -3536,14 +3537,15 @@ function bltG(e){
   for(let i=0;i<nL;i++){[PATCH,mr(PATCH)].forEach((R2,sd)=>push(`Q${i*2+sd+1}`,`Qanot uchi qatlami ${sd?`(chap)`:`(o‘ng)`}${nL>1?` — ${i+1}-qavat`:``}`,`02 Muvozanat qatlamlari`,R2,[],plPl(pb-t/2-i*t),[0,-25-i*10,0],1,
    [{label:`Vazifasi`,value:`qanot uchi ostiga, chetlari bir tekis qilib yopishtiriladi — figurani tumshug‘i tomonga muvozanatlaydi`},{label:`Yuzasi`,value:`${G(Aw.A/100,1)} sm²`}]))}
   push(`B1`,`Bosh — tik bo‘lak`,`02 Muvozanat qatlamlari`,HD,[circP([0,zp+5],1.6,16)],free([0,pb,0],[0,0,-1],[0,1,0],[1,0,0]),[0,40,0],1,
-   [{label:`Vazifasi`,value:`plastinadagi tirqishga yuqoridan kiradi; pastidagi tirqishga ustun ignasi kiradi va tirqish uchiga tayanadi — tayanch plastinadan ${G(zp,0)} mm yuqorida`}])}
+   [{label:`Vazifasi`,value:FIX?`plastinadagi tirqishga yuqoridan kiradi; pastidagi tirqishga ustun tilchasi kirib yelimlanadi — figura ustunga mahkam birikadi`:`plastinadagi tirqishga yuqoridan kiradi; pastidagi tirqishga ustun ignasi kiradi va tirqish uchiga tayanadi — tayanch plastinadan ${G(zp,0)} mm yuqorida`}])}
  // ustun: ikki kesishgan plastina
  let Hb=Hp-24,Hm=Hb*.5,wb=44,cw=t+cl,Lt=10,tipW=Math.sqrt(Math.max(.5,(2*pr)**2-t*t)),apx=tipW/(2*Math.tan(PI/6)),
   prof=(H,pointed)=>{let Hn=LAY&&pointed?H-zp-3:H-14,R=bz([wb/2,0],[8,10],[5,Hn*.45],[4,Hn],20),o=[...R];
+   if(pointed&&FIX){R=bz([wb/2,0],[8,10],[7,(H-zp)*.45],[7,H-zp],20);o=[...R,[4,H-zp],[4,H],[-4,H],[-4,H-zp]];o.push(...R.slice().reverse().map(p=>[-p[0],p[1]]));return o.map(p=>F(p[0],p[1]))}
    if(pointed&&LAY){let t30=Math.tan(PI/6),Hap=H+1/t30;o.push([1.7,Hn],[1.7,Hap-1.7/t30],[0,Hap],[-1.7,Hap-1.7/t30],[-1.7,Hn])}
    else if(pointed)o.push([tipW/2,H],[0,H+apx],[-tipW/2,H]);else o.push([4,H-2],[2,H],[-2,H],[-4,H-2]);o.push(...R.slice().reverse().map(p=>[-p[0],p[1]]));return o.map(p=>F(p[0],p[1]))};
  let xa=Math.max(cw/2+Lt/2+3,wb*.3),tabs=[te(-xa-Lt/2,-t,-xa+Lt/2,.01),te(xa-Lt/2,-t,xa+Lt/2,.01)];
- push(`U1`,`Ustun — uchli plastina`,`03 Ustun`,D2(U2([prof(Hp,!0)],tabs),[te(-cw/2,-t-1,cw/2,Hm)]),[],free([0,Y0,0]),[0,0,40],2,[{label:`Balandlik`,value:LAY?`${G(Hp,0)} mm, uchidagi igna bosh bo‘lagi tirqishiga kiradi`:`${G(Hp,0)} mm, uchi ${G(apx,1)} mm teshikka kiradi`}]);
+ push(`U1`,`Ustun — uchli plastina`,`03 Ustun`,D2(U2([prof(Hp,!0)],tabs),[te(-cw/2,-t-1,cw/2,Hm)]),[],free([0,Y0,0]),[0,0,40],2,[{label:`Balandlik`,value:FIX?`${G(Hp,0)} mm, uchidagi 8 mm tilcha bosh bo‘lagi tirqishiga kirib yelimlanadi`:LAY?`${G(Hp,0)} mm, uchidagi igna bosh bo‘lagi tirqishiga kiradi`:`${G(Hp,0)} mm, uchi ${G(apx,1)} mm teshikka kiradi`}]);
  push(`U2`,`Ustun — yon plastina`,`03 Ustun`,D2(U2([prof(Hb,!1)],tabs),[te(-cw/2,Hm,cw/2,Hb+1)]),[],free([0,Y0,0],[0,0,1],[0,1,0],[-1,0,0]),[40,0,0],2,[{label:`Kesishma`,value:`o‘rtasidagi tirqish orqali U1 bilan «+» shaklida kesishadi`}]);
  let Db=Math.max(90,Math.min(150,.32*W)),circ=(r,n)=>{let o=[];for(let i=0;i<n;i++){let a=2*PI*i/n;o.push(F(r*Math.cos(a),r*Math.sin(a)))}return o},
   bsl=[te(-xa-(Lt+cl)/2,-cw/2,-xa+(Lt+cl)/2,cw/2),te(xa-(Lt+cl)/2,-cw/2,xa+(Lt+cl)/2,cw/2),te(-cw/2,-xa-(Lt+cl)/2,cw/2,-xa+(Lt+cl)/2),te(-cw/2,xa-(Lt+cl)/2,cw/2,xa+(Lt+cl)/2)];
@@ -3560,7 +3562,7 @@ function bltG(e){
  CK.push({label:`Material`,ok:!0,detail:`hammasi bir xil faner — muvozanat faner zichligiga bog‘liq emas (bir listdan kesing)`});
  let st=[{stage:0,title:`1. Figura`,text:`Plastinaning qurumini artib tozalang. Gravyura tomoni yuqoriga qaraydi.`},
   {stage:1,title:LAY?`2. Qanot uchi qatlamlari va qalpoqcha`:`2. Muvozanat yuklari`,text:LAY?`Qanot uchi qatlamlarini plastina OSTIGA, qanot uchi chetlari aniq ustma-ust tushadigan qilib yopishtiring. Tik bosh bo‘lagini (B1) plastinadagi uzun tirqishga yuqoridan kiriting — yelkasi plastina ustiga tegsin, pastki tirqishi pastga qarasin; yopishtiring.`:`Ikki yukni qanot uchlaridagi tirqishlarga pastdan kiriting: tilcha plastina bilan tekis chiqsin, yelka plastina ostiga tegsin. PVA bilan yopishtiring. Yuklar bir xil bo‘lishi shart.`},
-  {stage:2,title:`3. Ustun va taglik`,text:`U1 va U2 ni o‘rtadagi tirqishlar orqali «+» shaklida kesishtiring, tilchalarini T1 tirqishlariga kiriting, T1 ni T2 ustiga yopishtiring. Quriganidan keyin figurani ustun uchiga qo‘ying — ${LAY?`igna plastinadagi teshikdan o‘tib, bosh bo‘lagidagi tirqish uchiga tayanadi`:`uchi tayanch teshigiga kiradi`}. Biroz og‘sa, yengil tomondagi qanot uchiga bir tomchi yelim qo‘shib tekislang.`}];
+  {stage:2,title:`3. Ustun va taglik`,text:`U1 va U2 ni o‘rtadagi tirqishlar orqali «+» shaklida kesishtiring, tilchalarini T1 tirqishlariga kiriting, T1 ni T2 ustiga yopishtiring. Quriganidan keyin figurani ustunga ${FIX?`o‘rnating: ustun uchidagi tilcha plastinadagi «+» teshikdan o‘tib, bosh bo‘lagi tirqishiga tirqish uchigacha kiradi, plastina ustun yelkalariga o‘tiradi. Tilchaga PVA surib mahkamlang — figura ustunga qotib qoladi, qanot uchi qatlamlari esa uni muvozanatda ushlab, birikmaga yuk tushirmaydi.`:LAY?`qo‘ying — igna plastinadagi teshikdan o‘tib, bosh bo‘lagidagi tirqish uchiga tayanadi`:`qo‘ying — uchi tayanch teshigiga kiradi`}. Biroz og‘sa, yengil tomondagi qanot uchiga bir tomchi yelim qo‘shib tekislang.`}];
  return{parts,steps:st,drawings:[],summary:[{label:`Model`,value:`Muvozanat o‘yinchog‘i — ${name}`},{label:`Figura`,value:`${G(bw,0)} × ${G(bh,0)} mm`},{label:`Yuk turi`,value:LAY?`qanot uchi qatlami (${nL} qavat)`:`osma disk`},{label:`Barqarorlik`,value:`OM tayanchdan ${G(hst,1)} mm pastda`}],checks:CK,_dbg:{Ap:Ap.A,cy:Ap.y,Py,nL,Aw:Aw.A,hst,zp},
   extent:{radius:Math.max(bw,bh)*.6,height:top+Hs+20,topRadius:bw*.5,steam:!1},glueJoints:6,stageNames:[`Figura`,LAY?`Qatlamlar`:`Muvozanat yuklari`,`Ustun va taglik`]}}
 var bltGen={id:`balanceToy`,name:`Muvozanat o‘yinchog‘i (ninachi, kapalak, samolyot, yo‘ldosh, qaldirg‘och)`,description:`Tumshug‘i yoki burnidan ingichka ustun uchida turadigan muvozanat o‘yinchoqlari: ninachi, kapalak, samolyot, sun’iy yo‘ldosh, qaldirg‘och. Generator figuraning og‘irlik markazini hisoblab, qanot uchidagi osma yuklarni shunday o‘lchaydiki, figura aynan tayanch teshigidan muvozanatda turadi. Qanot yoyilishi, ajurli o‘yiqlar, ustun balandligi boshqariladi.`,status:`ready`,params:bltPA,defaults:bltD,presets:bltPre,validate:e=>[],generate:e=>bltG({...bltD,...e})};window.__lmXBLT=bltGen;
