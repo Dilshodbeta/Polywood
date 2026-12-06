@@ -3413,7 +3413,7 @@ function xtbG(e){
   extent:{radius:Math.max(W,H)*.6,height:H+Yb+20,topRadius:W*.4,steam:!1},glueJoints:GJ,stageNames:[`Orqa panel`,SW?`Devorlar`:`Egiluvchan devor`,`Qopqoq`,`Bezaklar`,...(stand?[`Tagkursi`]:[])]}}
 var xtbGen={id:`xmasTreeBox`,name:`Archa shaklidagi sovg‘a qutisi (Yangi yil)`,description:`Yangi yil uchun archa shaklidagi sovg‘a qutisi: old va orqa archa panellari, burchaklarda egiluvchan kesikli (living hinge) yaxlit devor, ichki hoshiyali ochiladigan qopqoq, yulduz, o‘yinchoq sharlar, gulchambar gravyurasi va tik turadigan tagkursi. Balandlik, eni, qavatlar soni, chuqurlik va radiuslar boshqariladi.`,status:`ready`,params:xtbPA,defaults:xtbD,presets:xtbPre,validate:e=>[],generate:e=>xtbG({...xtbD,...e})};window.__lmXXTB=xtbGen;
 /* Muvozanat o'yinchoqlari: tumshug'idan tik ustun uchida turadigan figuralar */
-var bltP=[{key:`figure`,label:`Figura`,group:`Figura`,type:`select`,options:[{value:`dragonfly`,label:`Ninachi`},{value:`butterfly`,label:`Kapalak`},{value:`plane`,label:`Samolyot`},{value:`satellite`,label:`Sun’iy yo‘ldosh`},{value:`swallow`,label:`Qaldirg‘och`}]},
+var bltP=[{key:`figure`,label:`Figura`,group:`Figura`,type:`select`,options:[{value:`dragonfly`,label:`Ninachi`},{value:`butterfly`,label:`Kapalak`},{value:`plane`,label:`Samolyot`},{value:`satellite`,label:`Sun’iy yo‘ldosh`},{value:`swallow`,label:`Qaldirg‘och`},{value:`b2`,label:`B-2 samolyoti (uchar qanot)`}]},
 {key:`span`,label:`Qanot yoyilishi (eni)`,group:`Figura`,type:`number`,unit:`mm`,min:160,max:520,step:1},
 {key:`openwork`,label:`Ajurli o‘yiqlar`,group:`Figura`,type:`bool`,help:`Qanotlardagi naqshli o‘yiqlar: figura yengillashadi va chiroyli ko‘rinadi.`},
 {key:`slotW`,label:`O‘yiq eni`,group:`Figura`,type:`number`,unit:`mm`,min:2.5,max:10,step:.5},
@@ -3422,7 +3422,7 @@ var bltP=[{key:`figure`,label:`Figura`,group:`Figura`,type:`select`,options:[{va
 {key:`weight`,label:`Muvozanat yuki turi`,group:`Muvozanat`,type:`select`,options:[{value:`layer`,label:`Qanot uchiga yopishtiriladigan qatlam`},{value:`pend`,label:`Osma disk (eng barqaror)`}],help:`Qatlam — qanot uchi shaklidagi bo‘lak plastina ostiga yopishtiriladi, tayanch esa boshdagi qalpoqcha ichida ko‘tariladi. Osma disk — og‘irlik ancha pastda, figura eng barqaror turadi.`},
 {key:`pendH`,label:`Muvozanat yukining osilish chuqurligi`,group:`Muvozanat`,type:`number`,unit:`mm`,min:15,max:80,step:1,help:`Qanot uchlaridagi osma yuk qanchalik pastda bo‘lsa, figura shunchalik barqaror turadi.`}],
 bltD={...A,figure:`dragonfly`,weight:`layer`,thickness:3,slotClearance:.1,sheetWidth:590,sheetHeight:390,span:300,openwork:!0,slotW:4,rib:3.5,postH:150,pendH:40},bltPA=[...bltP,...k],
-bltPre=[{name:`Ninachi`,hint:`klassik`,values:{figure:`dragonfly`,span:300}},{name:`Kapalak`,hint:`ajurli qanotlar`,values:{figure:`butterfly`,span:300}},{name:`Samolyot`,hint:`oldinga qaragan qanot`,values:{figure:`plane`,span:320}},{name:`Sun’iy yo‘ldosh`,hint:`quyosh panellari`,values:{figure:`satellite`,span:320}},{name:`Qaldirg‘och`,hint:`o‘roqsimon qanot`,values:{figure:`swallow`,span:320}}];
+bltPre=[{name:`Ninachi`,hint:`klassik`,values:{figure:`dragonfly`,span:300}},{name:`Kapalak`,hint:`ajurli qanotlar`,values:{figure:`butterfly`,span:300}},{name:`Samolyot`,hint:`oldinga qaragan qanot`,values:{figure:`plane`,span:320}},{name:`Sun’iy yo‘ldosh`,hint:`quyosh panellari`,values:{figure:`satellite`,span:320}},{name:`Qaldirg‘och`,hint:`o‘roqsimon qanot`,values:{figure:`swallow`,span:320}},{name:`B-2`,hint:`uchar qanot`,values:{figure:`b2`,span:340}}];
 function bltG(e){
  let t=j(e,`thickness`),cl=e.slotClearance!=null?+e.slotClearance:.1,W=Math.max(120,+e.span||300),S=W/2,fig=e.figure||`dragonfly`,ow=e.openwork!==!1,sw=Math.max(2,+e.slotW||4),rib=Math.max(2.5,+e.rib||3.5),
   Hp=Math.max(60,+e.postH||150),Hs=Math.max(10,+e.pendH||34),PI=Math.PI,parts=[],ord=0,CK=[],base={thickness:t,material:`plywood`,look:`sand`},U2=(a,b)=>de(`union`,a,b),D2=(a,b)=>de(`difference`,a,b);
@@ -3469,12 +3469,17 @@ function bltG(e){
   WING.push(pg([pt(0,.025),pt(.2,.025),pt(.2,-.025),pt(0,-.025)]),pg([pt(.17,.12),pt(Lr,.12),pt(Lr,-.12),pt(.17,-.12)]));
   FAM.push(ax(1,[pt(.17,0),pt(Lr,0)].map(sc)));tip=sc(pt(Lr-.06,0));
   ENG.push(pg([[-.08,-.19],[.08,-.19],[.08,-.33],[-.08,-.33],[-.08,-.19]]).map(p=>F(p[0],p[1])),[F(-.05*S,-.26*S),F(.05*S,-.26*S)])}
+ else if(fig===`b2`){name=`B-2 samolyoti`;
+  BODY.push(pg([[0,0],[.06,-.035],[1,-.6],[.995,-.64],[.975,-.655],[.7,-.47],[.52,-.61],[.31,-.43],[.15,-.56],[0,-.47],[-.15,-.56],[-.31,-.43],[-.52,-.61],[-.7,-.47],[-.975,-.655],[-.995,-.64],[-1,-.6],[-.06,-.035]]));
+  ENG.push(pg(bz([-.13,-.13],[-.12,-.02],[.12,-.02],[.13,-.13],16)).map(p=>F(p[0],p[1])),pg([[-.13,-.13],[-.15,-.36],[-.05,-.44],[.05,-.44],[.15,-.36],[.13,-.13]]).map(p=>F(p[0],p[1])));
+  [-1,1].forEach(s2=>{ENG.push(pg([[s2*.16,-.17],[s2*.27,-.21],[s2*.25,-.235],[s2*.16,-.2]]).map(p=>F(p[0],p[1])),pg([[s2*.33,-.25],[s2*.62,-.43]]).map(p=>F(p[0],p[1])),pg([[s2*.2,-.39],[s2*.28,-.44]]).map(p=>F(p[0],p[1])))});
+  ENG.push(pg([[-.035,-.05],[0,-.035],[.035,-.05]]).map(p=>F(p[0],p[1])));tip=[.8*S,-.55*S]}
  else{name=`Qaldirg‘och`;
   BODY.push(ell(0,-.02,.06,.06),pg([[0,.075],[.025,.03],[-.025,.03]]),ell(0,-.25,.085,.22),pg([[.06,-.38],[.17,-.97],[.12,-.98],[0,-.62],[-.12,-.98],[-.17,-.97],[-.06,-.38]]));
   let wg=leaf([.04,-.2],[1,.26],.11,.13,.25,1.3);WING.push(wg.poly);FAM.push(ax(0,wg.axis));tip=[.88*S,.22*S];
   ENG.push(...[-1,1].map(s2=>{let o=[];for(let i=0;i<=12;i++){let a=2*PI*i/12;o.push(F(s2*.03*S+.011*S*Math.cos(a),.0+.011*S*Math.sin(a)))}return o}))}
  Tg=sc(fig===`swallow`?[0,-.02]:fig===`plane`?[0,-.07]:[0,0]);
- {let W0=WING.find(w=>pip(tip,w))||WING[0],cx=W0.reduce((a,p)=>a+p[0],0)/W0.length,cy=W0.reduce((a,p)=>a+p[1],0)/W0.length,dr=nrm(sub([cx,cy],tip)),hx=(t+cl)/2+2.2,hy=(10+cl)/2+2.2,good=q=>[[-hx,-hy],[hx,-hy],[hx,hy],[-hx,hy],[0,-hy],[0,hy],[-hx,0],[hx,0]].every(([a,b])=>{let c=[q[0]+a,q[1]+b];return pip(c,W0)&&dpl(c,W0)>=1});
+ if(WING.length){let W0=WING.find(w=>pip(tip,w))||WING[0],cx=W0.reduce((a,p)=>a+p[0],0)/W0.length,cy=W0.reduce((a,p)=>a+p[1],0)/W0.length,dr=nrm(sub([cx,cy],tip)),hx=(t+cl)/2+2.2,hy=(10+cl)/2+2.2,good=q=>[[-hx,-hy],[hx,-hy],[hx,hy],[-hx,hy],[0,-hy],[0,hy],[-hx,0],[hx,0]].every(([a,b])=>{let c=[q[0]+a,q[1]+b];return pip(c,W0)&&dpl(c,W0)>=1});
   for(let i=0;i<80&&!good(tip);i++)tip=[tip[0]+dr[0]*1.5,tip[1]+dr[1]*1.5]}
  // --- qanotlarni oldinga/orqaga surib, kerakli yuk nisbatiga moslash (tez hisob, o'yiqsiz)
  let qa=(rs)=>{let A0=0,cy=0;rs.forEach(r=>[r.outer,...(r.holes||[])].forEach((P,hi)=>{let a=0,y=0;for(let i=0;i<P.length;i++){let p=P[i],q=P[(i+1)%P.length],c=p.x*q.y-q.x*p.y;a+=c;y+=(p.y+q.y)*c}if(!a)return;let s2=(hi?-1:1)*Math.sign(a);A0+=s2*a/2;cy+=s2*y/6}));return{A:A0,y:cy/A0}};
@@ -3515,6 +3520,7 @@ function bltG(e){
     sh.push(C(1,Z+3,7.5,40),El(-8,t+5,8,5),band(a1,2.6),band(a2,2.6),C(15,Z+31,2.7,20),C(5,Z+33,2.7,20));let sp=[];for(let i=0;i<=40;i++){let a=i/40*3.4*PI,r=.3+i/40*2.2;sp.push(F(4.5+r*Math.cos(a),Z+.8+r*Math.sin(a)))}E.push(sp,C(3.5,Z+5,1.6,14))}
    else if(fig===`plane`){sh.push(P2([...bz([-15,t],[-12,t+6],[-8,Z+8],[-1,Z+8],14),...bz([-1,Z+8],[5,Z+8],[8,t+6],[9,t],12).slice(1)]));
     E.push(P2(bz([-11,t+4],[-6,t+6],[2,t+6],[7,t+4],12)),P2([[-4,t+5.8],[-3.2,Z+7.3]]),P2([[2.5,t+5.6],[2.8,Z+6.4]]),P2(bz([-10,t+6],[-7,Z+6],[-3,Z+7],[0,Z+7],10)))}
+   else if(fig===`b2`){let Lh=hB+hF,X=f=>-hB+f*Lh;sh.push(P2([...bz([-hB-2,t],[-hB-1,Z+6],[X(.25),Z+5.5],[X(.48),Z+5.8],14),[X(.72),Z+6.5],...bz([X(.8),Z+6.5],[X(.92),Z+5],[hF-1.5,t+3],[hF+1,t],12)]));E.push(P2(bz([X(.78),Z+4.8],[X(.84),Z+5.6],[X(.92),Z+4.4],[hF-3,t+3.5],10)),P2([[X(.84),Z+5.2],[X(.86),t+4.6]]),P2([[-hB+3,t+3],[hF-3,t+2.5]]))}
    else if(fig===`satellite`){sh.push(te(-5,t,5,Z+9.5));let o=[];for(let i=0;i<=28;i++){let a=(200+140*i/28)*PI/180;o.push([-2+14*Math.cos(a),Z+22+14*Math.sin(a)])}for(let i=28;i>=0;i--){let a=(200+140*i/28)*PI/180;o.push([-2+12*Math.cos(a),Z+24+12*Math.sin(a)])}sh.push(P2(o));
     sh.push(band([[-13.5,Z+17.5],[-2,Z+24]],2.4),band([[9.5,Z+17.5],[-2,Z+24]],2.4),C(-2,Z+24.5,2.8,20));E.push(P2([[-3.5,t+3],[3.5,t+3]]),P2([[-3.5,t+6],[3.5,t+6]]))}
    else{sh.push(C(0,Z+4,8.6,44),P2([[5,Z+7.4],[15.5,Z+4.4],[15.5,Z+3.2],[5,Z+.6]]),El(-8,t+4.5,9,5.5),P2([[-4.5,Z+10.5],[-11.5,Z+14.6],[-12.3,Z+13.4],[-8,Z+6.5]]));E.push(C(2.8,Z+6.5,2.1,16),C(2.8,Z+6.5,.8,10),P2(bz([-8,Z+1],[-4,Z-2],[1,Z-2.5],[5,Z+.6],10)))}
@@ -3524,6 +3530,7 @@ function bltG(e){
   need=Ap.A*(Tg[1]-Ap.y)/(2*(tip[1]-Tg[1]));let Rmin=5,fixA=Lp*t+(Lp+8)*shy+ws*Hs;Rd=Math.sqrt(Math.max(0,need-fixA)/PI)*1.04;Rd=Math.max(Rmin,Math.min(Rmax,Rd));
   for(let it=0;it<3;it++){let a=area(pend(Rd)).A;if(Math.abs(a-need)<2||Rd<=Rmin&&a>need||Rd>=Rmax&&a<need)break;Rd=Math.max(Rmin,Math.min(Rmax,Math.sqrt(Math.max(1,PI*Rd*Rd+(need-a))/PI)))}
   PR=pend(Rd);Aw=area(PR);Py=(Ap.A*Ap.y+2*Aw.A*tip[1])/(Ap.A+2*Aw.A);zp=0;zc=(Ap.A*t/2+2*Aw.A*Aw.y)/(Ap.A+2*Aw.A);okW=Rd<Rmax-.01||Aw.A>=need*.97}
+ else if(fig===`b2`){nL=0;Aw={A:0,x:0,y:0};Py=Ap.y;Tg=[0,Py];zp=10;hF=Math.max(8,-Py-12);hB=Math.max(8,Py+.47*S-6);HD=headP();let ha=area(HD);zc=(Ap.A*t/2+ha.A*ha.y)/(Ap.A+ha.A);okW=!0}
  else{
   // qanot uchi qatlami: qanot shaklining uchidan kesib olingan bo'lak, plastina ostiga yopishtiriladi
   let Wt=WING.find(w=>pip(tip,w))||WING[0],cw2=[Wt.reduce((a,p)=>a+p[0],0)/Wt.length,Wt.reduce((a,p)=>a+p[1],0)/Wt.length],u=nrm(sub(tip,cw2)),pp=[-u[1],u[0]],smax=Math.max(...Wt.map(p=>p[0]*u[0]+p[1]*u[1])),smin=Math.min(...Wt.map(p=>p[0]*u[0]+p[1]*u[1])),B=2*W;
@@ -3547,7 +3554,7 @@ function bltG(e){
  else{let mr=rs=>rs.map(r=>({outer:r.outer.map(p=>F(-p.x,p.y)).reverse(),holes:(r.holes||[]).map(h=>h.map(p=>F(-p.x,p.y)).reverse())}));
   for(let i=0;i<nL;i++){[PATCH,mr(PATCH)].forEach((R2,sd)=>push(`Q${i*2+sd+1}`,`Qanot uchi qatlami ${sd?`(chap)`:`(o‘ng)`}${nL>1?` — ${i+1}-qavat`:``}`,`02 Muvozanat qatlamlari`,R2,[],plPl(pb-t/2-i*t),[0,-25-i*10,0],1,
    [{label:`Vazifasi`,value:`qanot uchi ostiga, chetlari bir tekis qilib yopishtiriladi — figurani tumshug‘i tomonga muvozanatlaydi`},{label:`Yuzasi`,value:`${G(Aw.A/100,1)} sm²`}]))}
-  push(`B1`,`${{dragonfly:`Ninachi boshi`,butterfly:`Kapalak boshi va mo‘ylovlari`,plane:`Samolyot kabinasi`,satellite:`Antenna — parabolik likopcha`,swallow:`Qaldirg‘och boshi`}[fig]} — tik bo‘lak`,`02 Muvozanat qatlamlari`,HD,HE,free([0,pb,0],[0,0,-1],[0,1,0],[1,0,0]),[0,40,0],1,
+  push(`B1`,`${{dragonfly:`Ninachi boshi`,butterfly:`Kapalak boshi va mo‘ylovlari`,plane:`Samolyot kabinasi`,satellite:`Antenna — parabolik likopcha`,swallow:`Qaldirg‘och boshi`,b2:`B-2 ustki bo‘rtig‘i va kabinasi`}[fig]} — tik bo‘lak`,`02 Muvozanat qatlamlari`,HD,HE,free([0,pb,0],[0,0,-1],[0,1,0],[1,0,0]),[0,40,0],1,
    [{label:`Vazifasi`,value:FIX?`plastinadagi tirqishga yuqoridan kiradi; pastidagi tirqishga ustun tilchasi kirib yelimlanadi — figura ustunga mahkam birikadi`:`plastinadagi tirqishga yuqoridan kiradi; pastidagi tirqishga ustun ignasi kiradi va tirqish uchiga tayanadi — tayanch plastinadan ${G(zp,0)} mm yuqorida`}])}
  // ustun: ikki kesishgan plastina
  let Hb=Hp-24,Hm=Hb*.5,wb=44,cw=t+cl,Lt=10,tipW=Math.sqrt(Math.max(.5,(2*pr)**2-t*t)),apx=tipW/(2*Math.tan(PI/6)),
@@ -3566,9 +3573,9 @@ function bltG(e){
  // ===== tekshiruvlar
  let sw0=+e.sheetWidth||590,sh0=+e.sheetHeight||390,fit=Math.max(bw,bh)<=Math.max(sw0,sh0)-10&&Math.min(bw,bh)<=Math.min(sw0,sh0)-10;
  CK.push({label:`List o‘lchami`,ok:fit,detail:fit?`figura ${G(bw,0)} × ${G(bh,0)} mm listga sig‘adi`:`figura ${G(bw,0)} × ${G(bh,0)} mm listga sig‘maydi — qanot yoyilishini kamaytiring`});
- CK.push({label:`Muvozanat nuqtasi`,ok:inMat,detail:inMat?`tayanch ${name.toLowerCase()} ${fig===`plane`||fig===`satellite`?`old uchida`:`boshida`} (maqsaddan ${G(Math.abs(Py-Tg[1]),1)} mm farq)`:`hisoblangan muvozanat nuqtasi materialdan tashqarida — boshqa yuk turini yoki qanot yoyilishini sinang`});
+ CK.push({label:`Muvozanat nuqtasi`,ok:inMat,detail:inMat?(fig===`b2`?`tayanch B-2 ning og‘irlik markazida, ustki bo‘rtig‘i ichida — qo‘shimcha yuk kerak emas`:`tayanch ${name.toLowerCase()} ${fig===`plane`||fig===`satellite`?`old uchida`:`boshida`} (maqsaddan ${G(Math.abs(Py-Tg[1]),1)} mm farq)`):`hisoblangan muvozanat nuqtasi materialdan tashqarida — boshqa yuk turini yoki qanot yoyilishini sinang`});
  CK.push({label:`Barqarorlik`,ok:hst>=5,detail:`og‘irlik markazi tayanch nuqtasidan ${G(hst,1)} mm pastda; 1 mm xatolik ≈ ${G(tilt,1)}° og‘ish${hst<5?(LAY?` — kam: «Osma disk» yuk turini tanlang`:` — «osilish chuqurligi»ni oshiring`):``}`});
- CK.push({label:`Yuklar`,ok:okW,detail:LAY?`qanot uchi qatlami ${nL} qavat, har biri ${G(Aw.A/100,1)} sm²; tik bosh bo‘lagi tayanchni plastinadan ${G(zp,0)} mm yuqoriga ko‘taradi`:`har yuk diski Ø ${G(2*Rd,1)} mm${okW?``:` — yetarli emas, tayanch nuqtasi ${G(Math.abs(Py-Tg[1]),0)} mm orqaga surildi`}`});
+ CK.push({label:`Yuklar`,ok:okW,detail:fig===`b2`?`yuk kerak emas — plastina o‘z og‘irlik markazidan tayanadi`:LAY?`qanot uchi qatlami ${nL} qavat, har biri ${G(Aw.A/100,1)} sm²; tik bosh bo‘lagi tayanchni plastinadan ${G(zp,0)} mm yuqoriga ko‘taradi`:`har yuk diski Ø ${G(2*Rd,1)} mm${okW?``:` — yetarli emas, tayanch nuqtasi ${G(Math.abs(Py-Tg[1]),0)} mm orqaga surildi`}`});
  CK.push({label:`O‘yiqlar`,ok:!0,detail:ow?`${SLall.length} ta o‘yiq, eni ${G(sw,1)} mm, tasma ${G(rib,1)} mm`:`o‘yiqsiz`});
  CK.push({label:`Material`,ok:!0,detail:`hammasi bir xil faner — muvozanat faner zichligiga bog‘liq emas (bir listdan kesing)`});
  let st=[{stage:0,title:`1. Figura`,text:`Plastinaning qurumini artib tozalang. Gravyura tomoni yuqoriga qaraydi.`},
