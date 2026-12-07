@@ -3463,7 +3463,7 @@ function bltG(e){
   FAM.push(ax(0,bz([.06,-.3],[.4,-.03],[.7,.2],[.96,.42],30).map(sc)));tip=[.9*S,.4*S];
   for(let y=-.14;y>-.6;y-=.07)HOLE.push(ell(0,y,.02,.02,0,20));ENG.push(pg([[-.03,-.05],[0,-.02],[.03,-.05]]).map(p=>F(p[0],p[1])));ENG.push([F(0,-.64*S),F(0,-.78*S)])}
  else if(fig===`satellite`){name=`Sun’iy yo‘ldosh`;
-  BODY.push(ell(0,0,.05,.05),pg([[.036,-.03],[.036,-.2],[-.036,-.2],[-.036,-.03]]),pg([[.12,-.15],[.12,-.37],[-.12,-.37],[-.12,-.15]]),pg([[.022,-.36],[.022,-.45],[-.022,-.45],[-.022,-.36]]));
+  BODY.push(ell(0,0,.062,.062),pg([[.036,-.03],[.036,-.2],[-.036,-.2],[-.036,-.03]]),pg([[.12,-.15],[.12,-.37],[-.12,-.37],[-.12,-.15]]),pg([[.022,-.36],[.022,-.45],[-.022,-.45],[-.022,-.36]]));
   {let o=[];for(let i=0;i<=24;i++){let a=PI*(1.15+.7*i/24);o.push([.15*Math.cos(a),-.3+.15*Math.sin(a)])}for(let i=24;i>=0;i--){let a=PI*(1.15+.7*i/24);o.push([.15*Math.cos(a),-.27+.12*Math.sin(a)])}BODY.push(o.map(sc))}
   let a0=[.12,-.25],a1=[1,.22],d=nrm(sub(a1,a0)),nn=[-d[1],d[0]],pt=(s2,o)=>[a0[0]+d[0]*s2+nn[0]*o,a0[1]+d[1]*s2+nn[1]*o],Lr=len(sub(a1,a0));
   WING.push(pg([pt(0,.025),pt(.2,.025),pt(.2,-.025),pt(0,-.025)]),pg([pt(.17,.12),pt(Lr,.12),pt(Lr,-.12),pt(.17,-.12)]));
@@ -3508,10 +3508,10 @@ function bltG(e){
  let body=D2(plate,[...SLall,...HOLE.filter(h=>e.weight===`pend`||!h.some(p=>p[1]>Tg[1]-24)),...tsl].map(toF));
  let area=rs=>{let A0=0,cx=0,cy=0;rs.forEach(r=>[r.outer,...(r.holes||[])].forEach((P,hi)=>{let a=0,x=0,y=0;for(let i=0;i<P.length;i++){let p=P[i],q=P[(i+1)%P.length],c=p.x*q.y-q.x*p.y;a+=c;x+=(p.x+q.x)*c;y+=(p.y+q.y)*c}a/=2;let s2=hi?-Math.abs(a)/a:Math.abs(a)/a;if(!a)return;A0+=s2*a;cx+=s2*x/6;cy+=s2*y/6}));return A0?{A:A0,x:cx/A0,y:cy/A0}:{A:0,x:0,y:0}};
  let Ap=area(body),circP=(c,r,n)=>{let o=[];n=n||32;for(let i=0;i<n;i++){let a=2*PI*i/n;o.push(F(c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)))}return o};
- let PR,Aw,Rd=0,need=0,Rmax=Math.min(45,.15*W),Py,Px=0,zp,hst,nL=0,PATCH=null,Ap2=null,Dc=16,pr2=LAY?3:pr,okW=!0,zc;
+ let PR,Aw,Rd=0,need=0,Rmax=Math.min(45,.15*W),Py,Px=0,zp,hst,nL=0,PATCH=null,Ap2=null,Dc=16,pr2=LAY?4.5:pr,okW=!0,zc;
  // bosh bo'lagi (tik): plastinadagi tirqishdan o'tadi, pastidan ustun ignasi uchun tirqish — tayanch plastinadan yuqorida
  // bosh bo'lagi (tik, har figuraga o'z dizayni): plastinadagi tirqishdan o'tadi, pastidan ustun ignasi uchun tirqish
- let FIX=!1,HD=null,HE=[],hB=15,hF=5,headP=()=>{let C=(cx,cy,r,n)=>{let o=[];n=n||36;for(let i=0;i<n;i++){let a=2*PI*i/n;o.push(F(cx+r*Math.cos(a),cy+r*Math.sin(a)))}return o},
+ let FIX=!1,HD=null,HE=[],hB=15,hF=6,headP=()=>{let C=(cx,cy,r,n)=>{let o=[];n=n||36;for(let i=0;i<n;i++){let a=2*PI*i/n;o.push(F(cx+r*Math.cos(a),cy+r*Math.sin(a)))}return o},
    El=(cx,cy,rx,ry,n)=>{let o=[];n=n||36;for(let i=0;i<n;i++){let a=2*PI*i/n;o.push(F(cx+rx*Math.cos(a),cy+ry*Math.sin(a)))}return o},P2=pts=>pts.map(p=>F(p[0],p[1])),
    band=(pts,w)=>{let L=[],R2=[];pts.forEach((p,i)=>{let q=pts[Math.min(pts.length-1,i+1)],pp=pts[Math.max(0,i-1)],tg=nrm(sub(q,pp));L.push([p[0]-tg[1]*w/2,p[1]+tg[0]*w/2]);R2.push([p[0]+tg[1]*w/2,p[1]-tg[0]*w/2])});return P2([...L,...R2.reverse()])},
    Z=zp,sh=[te(-hB-2,t,hF+2,t+2)],E=[];
@@ -3524,13 +3524,13 @@ function bltG(e){
    else if(fig===`satellite`){sh.push(te(-5,t,5,Z+9.5));let o=[];for(let i=0;i<=28;i++){let a=(200+140*i/28)*PI/180;o.push([-2+14*Math.cos(a),Z+22+14*Math.sin(a)])}for(let i=28;i>=0;i--){let a=(200+140*i/28)*PI/180;o.push([-2+12*Math.cos(a),Z+24+12*Math.sin(a)])}sh.push(P2(o));
     sh.push(band([[-13.5,Z+17.5],[-2,Z+24]],2.4),band([[9.5,Z+17.5],[-2,Z+24]],2.4),C(-2,Z+24.5,2.8,20));E.push(P2([[-3.5,t+3],[3.5,t+3]]),P2([[-3.5,t+6],[3.5,t+6]]))}
    else{sh.push(C(0,Z+4,8.6,44),P2([[5,Z+7.4],[15.5,Z+4.4],[15.5,Z+3.2],[5,Z+.6]]),El(-8,t+4.5,9,5.5),P2([[-4.5,Z+10.5],[-11.5,Z+14.6],[-12.3,Z+13.4],[-8,Z+6.5]]));E.push(C(2.8,Z+6.5,2.1,16),C(2.8,Z+6.5,.8,10),P2(bz([-8,Z+1],[-4,Z-2],[1,Z-2.5],[5,Z+.6],10)))}
-   HE=E;return D2(U2([te(-hB,-4,hF,t+.01)],sh),[te(-1.8,-5,1.8,zp)])};
+   HE=E;return D2(U2([te(-hB,0,hF,t+.01)],sh),[P2([[-3,-1],[3,-1],[1.8,zp-2],[1.8,zp],[-1.8,zp],[-1.8,zp-2]])])};
  if(!LAY){
   let ws=6,shy=4,pend=Rd=>U2([te(-Lp/2,-.01,Lp/2,t)],[te(-Lp/2-4,-shy,Lp/2+4,0),te(-ws/2,-Hs,ws/2,-shy+.01),(()=>{let o=[];for(let i=0;i<40;i++){let a=2*PI*i/40;o.push(F(Rd*Math.cos(a),-Hs-Rd*.6+Rd*Math.sin(a)))}return o})()]);
   need=Ap.A*(Tg[1]-Ap.y)/(2*(tip[1]-Tg[1]));let Rmin=5,fixA=Lp*t+(Lp+8)*shy+ws*Hs;Rd=Math.sqrt(Math.max(0,need-fixA)/PI)*1.04;Rd=Math.max(Rmin,Math.min(Rmax,Rd));
   for(let it=0;it<3;it++){let a=area(pend(Rd)).A;if(Math.abs(a-need)<2||Rd<=Rmin&&a>need||Rd>=Rmax&&a<need)break;Rd=Math.max(Rmin,Math.min(Rmax,Math.sqrt(Math.max(1,PI*Rd*Rd+(need-a))/PI)))}
   PR=pend(Rd);Aw=area(PR);Py=(Ap.A*Ap.y+2*Aw.A*tip[1])/(Ap.A+2*Aw.A);zp=0;zc=(Ap.A*t/2+2*Aw.A*Aw.y)/(Ap.A+2*Aw.A);okW=Rd<Rmax-.01||Aw.A>=need*.97}
- else if(fig===`b2`){nL=0;Aw={A:0,x:0,y:0};Py=Ap.y;Tg=[0,Py];zp=10;hF=Math.max(8,-Py-12);hB=Math.max(8,Py+.47*S-6);HD=headP();let ha=area(HD);zc=(Ap.A*t/2+ha.A*ha.y)/(Ap.A+ha.A);okW=!0}
+ else if(fig===`b2`){nL=0;Aw={A:0,x:0,y:0};Py=Ap.y;zp=10;let ha;for(let it=0;it<3;it++){hF=Math.max(8,-Py-12);hB=Math.max(8,Py+.47*S-6);HD=headP();ha=area(HD);Py=(Ap.A*Ap.y+ha.A*ha.x)/Ap.A}Tg=[0,Py];zc=(Ap.A*t/2+ha.A*ha.y)/(Ap.A+ha.A);okW=!0}
  else{
   // qanot uchi qatlami: qanot shaklining uchidan kesib olingan bo'lak, plastina ostiga yopishtiriladi
   let Wt=WING.find(w=>pip(tip,w))||WING[0],cw2=[Wt.reduce((a,p)=>a+p[0],0)/Wt.length,Wt.reduce((a,p)=>a+p[1],0)/Wt.length],u=nrm(sub(tip,cw2)),pp=[-u[1],u[0]],smax=Math.max(...Wt.map(p=>p[0]*u[0]+p[1]*u[1])),smin=Math.min(...Wt.map(p=>p[0]*u[0]+p[1]*u[1])),B=2*W;
@@ -3538,10 +3538,10 @@ function bltG(e){
   let M=(d,n)=>{let a=area(patch(d));return Ap.A*(Ap.y-Tg[1])+2*n*a.A*(a.y-Tg[1])},dmax=(smax-smin)*.55,dd=dmax;
   for(nL=1;nL<=3;nL++){if(M(dmax,nL)>=0||nL===3){let lo=3,hi=dmax;if(M(lo,nL)>0){dd=lo;break}for(let it=0;it<24;it++){let m=(lo+hi)/2;M(m,nL)<0?lo=m:hi=m}dd=(lo+hi)/2;break}}
   nL=Math.min(nL,3);PATCH=patch(dd);Aw=area(PATCH);okW=M(dd,nL)>-Ap.A*2;
-  let At=Ap.A+2*nL*Aw.A;Py=(Ap.A*Ap.y+2*nL*Aw.A*Aw.y)/At;zp=10;
-  HD=headP();let ha=area(HD),zs=Ap.A*t/2+ha.A*ha.y;for(let i=0;i<nL;i++)zs+=2*Aw.A*(-t/2-i*t);zc=zs/(At+ha.A)}
+  let At=Ap.A+2*nL*Aw.A;zp=10;HD=headP();let ha=area(HD);Py=(Ap.A*Ap.y+2*nL*Aw.A*Aw.y+ha.A*ha.x)/At;
+  let zs=Ap.A*t/2+ha.A*ha.y;for(let i=0;i<nL;i++)zs+=2*Aw.A*(-t/2-i*t);zc=zs/(At+ha.A)}
  let PV=[Px,Py],inMat=outer.some(o=>pip(PV,o))&&!SLall.some(s2=>pip(PV,s2))&&Math.min(...outer.map(o=>dpl(PV,o)))>=pr2+2;
- body=D2(body,LAY?[FIX?[F(-4.1,Py-(t+cl)/2),F(4.1,Py-(t+cl)/2),F(4.1,Py+(t+cl)/2),F(-4.1,Py+(t+cl)/2)]:circP(PV,3.2,24),[F(-(t+cl)/2,Py-hB-.05),F((t+cl)/2,Py-hB-.05),F((t+cl)/2,Py+hF+.05),F(-(t+cl)/2,Py+hF+.05)]]:[circP(PV,pr2,24)]);
+ body=D2(body,LAY?[FIX?[F(-4.1,Py-(t+cl)/2),F(4.1,Py-(t+cl)/2),F(4.1,Py+(t+cl)/2),F(-4.1,Py+(t+cl)/2)]:circP(PV,4.5,28),[F(-(t+cl)/2,Py-hB-.05),F((t+cl)/2,Py-hB-.05),F((t+cl)/2,Py+hF+.05),F(-(t+cl)/2,Py+hF+.05)]]:[circP(PV,pr2,24)]);
  hst=zp-zc;let tilt=Math.atan(1/Math.max(.1,hst))*180/PI;
  // ===== 3D va detallar
  let Y0=2*t,top=Y0+Hp,pb=top-zp;
