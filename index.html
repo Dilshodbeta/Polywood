@@ -3325,16 +3325,16 @@ function xtbG(e){
  let tang=sv=>{let a=at(sv-.5).p,b=at(sv+.5).p;return nrm(sub(b,a))};
  // ===== DEVOR BO'LAKLARI VA ULANISHLAR
  let mz=5,maxL=Math.max(200,Math.max(+e.sheetWidth||590,+e.sheetHeight||390)-24),kd=8,nw=10,hw=15;
- let lines=Sx.filter(z=>z.q.k===`L`),cand=lines.filter(z=>z.l>=2*(kd+mz)+6).map(z=>(z.s0+z.s1)/2);
- let j0=(Sx[0].s0+Sx[0].s1)/2,J=[j0];
+ let lines=Sx.filter(z=>z.q.k===`L`),gJ=8,candS=lines.filter(z=>z.l>=2*(kd+mz+gJ)),cand=candS.map(z=>(z.s0+z.s1)/2);
+ let jL=candS.slice().sort((a,b)=>b.l-a.l)[0],j0=jL?(jL.s0+jL.s1)/2:(Sx[0].s0+Sx[0].s1)/2,J=[j0];if(!jL)CK.push({label:`Devor ulanishi`,ok:!1,detail:`ulanish uchun yetarli uzun to‘g‘ri qirra yo‘q — o‘lchamlarni kattalashtiring yoki «To‘g‘ri devorlar» turini tanlang`});
  {let prev=j0,guard=0;while(j0+Lt-prev>maxL-kd-4&&guard++<20){let cs=cand.map(c=>c<j0?c+Lt:c).filter(c=>c>prev+30&&c-prev<=maxL-kd-4).sort((a,b)=>b-a);if(!cs.length){CK.push({label:`Devor bo‘laklari`,ok:!1,detail:`devorni bo‘lish uchun to‘g‘ri joy topilmadi — o‘lchamlarni o‘zgartiring`});break}prev=cs[0];J.push(prev)}}
  let np=J.length,Jw=J.map(x=>((x%Lt)+Lt)%Lt);
  // tilcha (tab) o'rinlari
  let tabs=[];lines.forEach(z=>{let hasJ=Jw.some(x=>x>z.s0&&x<z.s1),need=Ltab+2*mz+2;
-  if(hasJ){if(z.l>=2*Ltab+2*kd+4*mz+8){let m=(z.s0+z.s1)/2,o=(z.l/2+kd+mz)/2+Ltab/4;tabs.push(m-o,m+o)}}
+  if(hasJ){let j=Jw.find(x=>x>z.s0&&x<z.s1);[[z.s0,j-kd],[j+kd,z.s1]].forEach(([u,v])=>{if(v-u>=Ltab+2*mz+4)tabs.push((u+v)/2)})}
   else if(z.l>=3*Ltab+60){tabs.push(z.s0+z.l*.27,z.s0+z.l*.73)}else if(z.l>=need)tabs.push((z.s0+z.s1)/2)});
  // devor bo'laklarini chizish
- let arcs=Sx.filter(z=>z.q.k===`A`),bandParts=[];let ZN=[];[0,Lt].forEach(o=>arcs.forEach(z=>ZN.push([z.s0-mz+o,z.s1+mz+o])));ZN.sort((x,y)=>x[0]-y[0]);ZN=ZN.reduce((m,z)=>{let l=m[m.length-1];if(l&&z[0]<=l[1]+3)l[1]=Math.max(l[1],z[1]);else m.push(z.slice());return m},[]);
+ let arcs=Sx.filter(z=>z.q.k===`A`),bandParts=[];let ZN=[];[0,Lt].forEach(o=>arcs.forEach(z=>ZN.push([z.s0-mz+o,z.s1+mz+o])));ZN.sort((x,y)=>x[0]-y[0]);ZN=ZN.reduce((m,z)=>{let l=m[m.length-1];if(l&&z[0]<=l[1]+3)l[1]=Math.max(l[1],z[1]);else m.push(z.slice());return m},[]);tabs=tabs.filter(x=>[x,x+Lt,x-Lt].every(y=>ZN.every(([u,v])=>y+Ltab/2+3<u||y-Ltab/2-3>v)&&J.concat(J.map(q=>q+Lt),J.map(q=>q-Lt)).every(q=>Math.abs(y-q)>Ltab/2+kd+3)));
  let path=[],cum=[];{let o=[];Sx.forEach(z=>{let m=z.q.k===`L`?Math.max(1,Math.ceil(z.l/6)):Math.max(2,Math.ceil(Math.abs(z.q.sw)/(PI/48)));for(let q=0;q<m;q++)o.push(elPt(z.q,dc,q/m))});o.push(o[0]);let c=0;o.forEach((p,i)=>{if(i)c+=len(sub(p,o[i-1]));path.push([+p[0].toFixed(3),+(p[1]+Yb).toFixed(3)]);cum.push(+c.toFixed(4))});
   let sc=Lt/c;for(let i=0;i<cum.length;i++)cum[i]*=sc}
  for(let k2=0;k2<np;k2++){let sa=J[k2],sb=k2+1<np?J[k2+1]:J[0]+Lt,ln=sb-sa,ym=Hb/2;
@@ -3343,7 +3343,7 @@ function xtbG(e){
   add.push([F(ln-.01,ym-nw/2),F(ln+kd,ym-hw/2),F(ln+kd,ym+hw/2),F(ln-.01,ym+nw/2)]);
   let r=U2(base0,add);r=D2(r,[[F(-1,ym-nw/2),F(0,ym-nw/2),F(kd,ym-hw/2),F(kd,ym+hw/2),F(0,ym+nw/2),F(-1,ym+nw/2)]]);
   let CLn=[],bb=Math.min(3,Hb*.08);
-  ZN.forEach(([a,b])=>{let z0=Math.max(a,sa+kd+2),z1=Math.min(b,sb-2);if(z1<=z0)return;
+  ZN.forEach(([a,b])=>{let z0=Math.max(a,sa+kd+gJ),z1=Math.min(b,sb-gJ);if(z1<=z0)return;
    let m=Math.max(2,Math.round((z1-z0)/pch)),st=(z1-z0)/m;for(let q=0;q<=m;q++){let x=z0+q*st-sa;if(q%2===0){CLn.push([F(x,-.3),F(x,Hb/2-bb/2)],[F(x,Hb/2+bb/2),F(x,Hb+.3)])}else CLn.push([F(x,bb),F(x,Hb-bb)])}});
   let fl=[];for(let x=0;x<ln+.01;x+=3){let x1=Math.min(ln+kd,x+3);fl.push({outer:plCcw([F(x,0),F(x1,0),F(x1,Hb),F(x,Hb)]),holes:[]})}
   [...tabs,...tabs.map(x=>x+Lt)].forEach(x=>{if(x>sa+mz&&x<sb-mz)fl.push({outer:plCcw(te(x-sa-Ltab/2,-t,x-sa+Ltab/2,0)),holes:[]},{outer:plCcw(te(x-sa-Ltab/2,Hb,x-sa+Ltab/2,Hb+t)),holes:[]})});
@@ -3412,6 +3412,7 @@ function xtbG(e){
  return{parts,steps:st,drawings:[],summary:[{label:`Model`,value:`Archa shaklidagi sovg‘a qutisi — ${n} qavat`},{label:`Umumiy o‘lcham`,value:`${G(Wa,0)} × ${G(Ha+Yb*3,0)} × ${G(D,0)} mm`},{label:`Devor`,value:WSUM}],checks:CK,
   extent:{radius:Math.max(W,H)*.6,height:H+Yb+20,topRadius:W*.4,steam:!1},glueJoints:GJ,stageNames:[`Orqa panel`,SW?`Devorlar`:`Egiluvchan devor`,`Qopqoq`,`Bezaklar`,...(stand?[`Tagkursi`]:[])]}}
 var xtbGen={id:`xmasTreeBox`,name:`Archa shaklidagi sovg‘a qutisi (Yangi yil)`,description:`Yangi yil uchun archa shaklidagi sovg‘a qutisi: old va orqa archa panellari, burchaklarda egiluvchan kesikli (living hinge) yaxlit devor, ichki hoshiyali ochiladigan qopqoq, yulduz, o‘yinchoq sharlar, gulchambar gravyurasi va tik turadigan tagkursi. Balandlik, eni, qavatlar soni, chuqurlik va radiuslar boshqariladi.`,status:`ready`,params:xtbPA,defaults:xtbD,presets:xtbPre,validate:e=>[],generate:e=>xtbG({...xtbD,...e})};window.__lmXXTB=xtbGen;
+
 /* Muvozanat o'yinchoqlari: tumshug'idan tik ustun uchida turadigan figuralar */
 var bltP=[{key:`figure`,label:`Figura`,group:`Figura`,type:`select`,options:[{value:`dragonfly`,label:`Ninachi`},{value:`butterfly`,label:`Kapalak`},{value:`plane`,label:`Samolyot`},{value:`satellite`,label:`Sun’iy yo‘ldosh`},{value:`swallow`,label:`Qaldirg‘och`},{value:`b2`,label:`B-2 samolyoti (uchar qanot)`}]},
 {key:`span`,label:`Qanot yoyilishi (eni)`,group:`Figura`,type:`number`,unit:`mm`,min:160,max:520,step:1},
