@@ -3492,7 +3492,7 @@ function bltG(e){
   BODY.push(ell(0,-.02,.06,.06),...(e.weight===`pend`?[pg([[0,.075],[.025,.03],[-.025,.03]])]:[]),ell(0,-.25,.085,.22),pg([[.06,-.38],[.17,-.97],[.12,-.98],[0,-.62],[-.12,-.98],[-.17,-.97],[-.06,-.38]]));
   let wg=leaf([.04,-.2],[1,.26],.11,.13,.25,1.3);WING.push(wg.poly);FAM.push(ax(0,wg.axis));tip=[.88*S,.22*S];
   ENG.push(...[-1,1].map(s2=>{let o=[];for(let i=0;i<=12;i++){let a=2*PI*i/12;o.push(F(s2*.03*S+.011*S*Math.cos(a),.0+.011*S*Math.sin(a)))}return o}))}
- Tg=sc(fig===`swallow`?[0,-.02]:fig===`plane`?[0,-.07]:[0,0]);let TgH=Tg[1];if(e.weight!==`pend`&&(fig===`falcon`||fig===`swallow`))Tg[1]+=(fig===`falcon`?17.5:15)*Math.max(.6,Math.min(1.7,S/150));
+ Tg=sc(fig===`swallow`?[0,-.02]:fig===`plane`?[0,-.07]:[0,0]);let TgH=Tg[1],kH0=Math.max(.6,Math.min(1.7,S/150)),XNg=0;if(e.weight!==`pend`&&fig!==`b2`){if(fig===`falcon`||fig===`swallow`)XNg=(fig===`falcon`?17.5:15)*kH0;else{let fr=-1e9;BODY.forEach(pl=>pl.forEach(q=>{if(Math.abs(q[0])<=6&&q[1]>fr)fr=q[1]}));XNg=Math.max(fr-TgH+1.7+3.3,9*kH0)}Tg[1]+=XNg}
  if(WING.length){let W0=WING.find(w=>pip(tip,w))||WING[0],cx=W0.reduce((a,p)=>a+p[0],0)/W0.length,cy=W0.reduce((a,p)=>a+p[1],0)/W0.length,dr=nrm(sub([cx,cy],tip)),hx=(t+cl)/2+2.2,hy=(10+cl)/2+2.2,good=q=>[[-hx,-hy],[hx,-hy],[hx,hy],[-hx,hy],[0,-hy],[0,hy],[-hx,0],[hx,0]].every(([a,b])=>{let c=[q[0]+a,q[1]+b];return pip(c,W0)&&dpl(c,W0)>=1});
   for(let i=0;i<80&&!good(tip);i++)tip=[tip[0]+dr[0]*1.5,tip[1]+dr[1]*1.5]}
  // --- qanotlarni oldinga/orqaga surib, kerakli yuk nisbatiga moslash (tez hisob, o'yiqsiz)
@@ -3533,11 +3533,11 @@ function bltG(e){
  let PR,Aw,Rd=0,need=0,Rmax=Math.min(45,.15*W),Py,Px=0,zp,hst,nL=0,PATCH=null,Ap2=null,Dc=16,pr2=LAY?4.5:pr,okW=!0,zc;
  // bosh bo'lagi (tik): plastinadagi tirqishdan o'tadi, pastidan ustun ignasi uchun tirqish — tayanch plastinadan yuqorida
  // bosh bo'lagi (tik, har figuraga o'z dizayni): plastinadagi tirqishdan o'tadi, pastidan ustun ignasi uchun tirqish
- let FIX=!1,HD=null,HE=[],hB=15,hF=6,BEAK=LAY&&(fig===`falcon`||fig===`swallow`),kH=Math.max(.6,Math.min(1.7,S/150)),XN=BEAK?(fig===`falcon`?17.5:15)*kH:0,headP=()=>{let C=(cx,cy,r,n)=>{let o=[];n=n||36;for(let i=0;i<n;i++){let a=2*PI*i/n;o.push(F(cx+r*Math.cos(a),cy+r*Math.sin(a)))}return o},
+ let FIX=!1,HD=null,HE=[],hB=15,hF=6,BEAK=LAY&&fig!==`b2`,kH=kH0,XN=BEAK?XNg:0,headP=()=>{let C=(cx,cy,r,n)=>{let o=[];n=n||36;for(let i=0;i<n;i++){let a=2*PI*i/n;o.push(F(cx+r*Math.cos(a),cy+r*Math.sin(a)))}return o},
    El=(cx,cy,rx,ry,n)=>{let o=[];n=n||36;for(let i=0;i<n;i++){let a=2*PI*i/n;o.push(F(cx+rx*Math.cos(a),cy+ry*Math.sin(a)))}return o},P2=pts=>pts.map(p=>F(p[0],p[1])),
    band=(pts,w)=>{let L=[],R2=[];pts.forEach((p,i)=>{let q=pts[Math.min(pts.length-1,i+1)],pp=pts[Math.max(0,i-1)],tg=nrm(sub(q,pp));L.push([p[0]-tg[1]*w/2,p[1]+tg[0]*w/2]);R2.push([p[0]+tg[1]*w/2,p[1]-tg[0]*w/2])});return P2([...L,...R2.reverse()])},
    Z=zp,M2=pts=>pts.map(p=>F(p[0]*kH,zp+p[1]*kH)),bzk=(...a)=>bz(...a),sh=[te(-hB-2,t,hF+2,t+2),...(fig===`b2`?[]:[te(-5.5,t,5.5,BEAK?zp-2*kH:Z+1)])],E=[];
-   if(fig===`dragonfly`){sh.push(El(-5,t+5,11,6),C(0,Z+4,9,48),C(8,t+3.5,3.6));E.push(C(0,Z+6.5,6,40));for(let y=-5;y<=6;y+=2.4)for(let x=-5;x<=6;x+=2.4){let xx=x+(Math.round((y+5)/2.4)%2)*1.2;if(Math.hypot(xx,y)<4.8)E.push(C(xx,Z+6.5+y,.7,10))}}
+   if(fig===`dragonfly`){sh.push(El(-5,t+5,11,6),C(0,Z+4,9,48),...(BEAK?[]:[C(8,t+3.5,3.6)]));E.push(C(0,Z+6.5,6,40));for(let y=-5;y<=6;y+=2.4)for(let x=-5;x<=6;x+=2.4){let xx=x+(Math.round((y+5)/2.4)%2)*1.2;if(Math.hypot(xx,y)<4.8)E.push(C(xx,Z+6.5+y,.7,10))}}
    else if(fig===`butterfly`){let a1=bz([2,Z+8],[5,Z+16],[12,Z+22],[15,Z+31],16),a2=bz([-2,Z+8],[-2,Z+18],[3,Z+26],[5,Z+33],16);
     sh.push(C(1,Z+3,7.5,40),El(-8,t+5,8,5),band(a1,2.6),band(a2,2.6),C(15,Z+31,2.7,20),C(5,Z+33,2.7,20));let sp=[];for(let i=0;i<=40;i++){let a=i/40*3.4*PI,r=.3+i/40*2.2;sp.push(F(4.5+r*Math.cos(a),Z+.8+r*Math.sin(a)))}E.push(sp,C(3.5,Z+5,1.6,14))}
    else if(fig===`plane`){sh.push(P2([...bz([-15,t],[-12,t+6],[-8,Z+8],[-1,Z+8],14),...bz([-1,Z+8],[5,Z+8],[8,t+6],[9,t],12).slice(1)]));
@@ -3547,7 +3547,7 @@ function bltG(e){
    else if(fig===`satellite`){sh.push(te(-5,t,5,Z+9.5));let o=[];for(let i=0;i<=28;i++){let a=(200+140*i/28)*PI/180;o.push([-2+14*Math.cos(a),Z+22+14*Math.sin(a)])}for(let i=28;i>=0;i--){let a=(200+140*i/28)*PI/180;o.push([-2+12*Math.cos(a),Z+24+12*Math.sin(a)])}sh.push(P2(o));
     sh.push(band([[-13.5,Z+17.5],[-2,Z+24]],2.4),band([[9.5,Z+17.5],[-2,Z+24]],2.4),C(-2,Z+24.5,2.8,20));E.push(P2([[-3.5,t+3],[3.5,t+3]]),P2([[-3.5,t+6],[3.5,t+6]]))}
    else{let Ck=(cx,cy,r,n)=>C(cx*kH,zp+cy*kH,r*kH,n);sh.push(Ck(0,5,8.6,44),M2([[5,9.5],[11,7.6],[17.2,3.4],[18,1.2],[17.6,-1.8],[12,-1.8],[5,-1]]),El(-8,t+4.5,9,5.5),M2([[-4.5,11.5],[-11.5,15.6],[-12.3,14.4],[-8,7.5]]));E.push(Ck(2.8,7.5,2.1,16),Ck(2.8,7.5,.8,10),M2(bz([-8,2],[-4,-1],[1,-1.5],[5,1.6],10)),M2([[8,3.6],[16,1.8]]))}
-   HE=E;if(BEAK){let tn=Math.tan(40*PI/180),dV=2.2*kH+2;return D2(U2([te(-hB,0,hF,t+.01)],de(`intersection`,sh,[te(-80,t,80,zp+80)])),[P2([[XN,zp],[XN+dV*tn,zp-dV],[XN-dV*tn,zp-dV]])])}return D2(U2([te(-hB,0,hF,t+.01)],sh),[P2([[-3,-1],[3,-1],[1.8,zp-2],[1.8,zp],[-1.8,zp],[-1.8,zp-2]])])};
+   if(BEAK&&fig!==`falcon`&&fig!==`swallow`){let k=kH,x0=fig===`satellite`?3:2,T0={dragonfly:zp+6,butterfly:zp+5,plane:zp+6,satellite:zp+3}[fig],B0=zp-3*k;sh.push(P2([[x0,T0],...bz([x0,T0],[XN*.6,T0],[XN+2.5*k,zp+4*k],[XN+4*k,zp+1*k],8).slice(1),[XN+3.6*k,zp-2.2*k],[XN-2.5*k,zp-2.2*k],...bz([XN-2.5*k,zp-2.2*k],[XN*.5,zp-2.6*k],[x0+2,B0],[x0,B0],6).slice(1)]));E.push(P2(bz([x0+3,zp+1.2*k],[XN*.5,zp+1.6*k],[XN-1,zp+1.4*k],[XN+1.5*k,zp+.6*k],8)))}HE=E;if(BEAK){let tn=Math.tan(40*PI/180),dV=2.2*kH+2;return D2(U2([te(-hB,0,hF,t+.01)],de(`intersection`,sh,[te(-80,t,80,zp+80)])),[P2([[XN,zp],[XN+dV*tn,zp-dV],[XN-dV*tn,zp-dV]])])}return D2(U2([te(-hB,0,hF,t+.01)],sh),[P2([[-3,-1],[3,-1],[1.8,zp-2],[1.8,zp],[-1.8,zp],[-1.8,zp-2]])])};
  if(!LAY){
   let ws=6,shy=4,pend=Rd=>U2([te(-Lp/2,-.01,Lp/2,t)],[te(-Lp/2-4,-shy,Lp/2+4,0),te(-ws/2,-Hs,ws/2,-shy+.01),(()=>{let o=[];for(let i=0;i<40;i++){let a=2*PI*i/40;o.push(F(Rd*Math.cos(a),-Hs-Rd*.6+Rd*Math.sin(a)))}return o})()]);
   need=Ap.A*(Tg[1]-Ap.y)/(2*(tip[1]-Tg[1]));let Rmin=5,fixA=Lp*t+(Lp+8)*shy+ws*Hs;Rd=Math.sqrt(Math.max(0,need-fixA)/PI)*1.04;Rd=Math.max(Rmin,Math.min(Rmax,Rd));
@@ -3559,8 +3559,8 @@ function bltG(e){
   let Wt=WING.find(w=>pip(tip,w))||WING[0],cw2=[Wt.reduce((a,p)=>a+p[0],0)/Wt.length,Wt.reduce((a,p)=>a+p[1],0)/Wt.length],u=nrm(sub(tip,cw2)),pp=[-u[1],u[0]],smax=Math.max(...Wt.map(p=>p[0]*u[0]+p[1]*u[1])),smin=Math.min(...Wt.map(p=>p[0]*u[0]+p[1]*u[1])),B=2*W;
   let patch=d=>{let s0=smax-d,c=[u[0]*s0,u[1]*s0],rc=[[c[0]-pp[0]*B,c[1]-pp[1]*B],[c[0]+pp[0]*B,c[1]+pp[1]*B],[c[0]+pp[0]*B+u[0]*B,c[1]+pp[1]*B+u[1]*B],[c[0]-pp[0]*B+u[0]*B,c[1]-pp[1]*B+u[1]*B]];return de(`intersection`,[toF(Wt)],[toF(rc)])};
   zp=PZ;HD=headP();let haP=area(HD),HM=haP.A*(haP.x-XN);let M=(d,n)=>{let a=area(patch(d));return Ap.A*(Ap.y-Tg[1])+2*n*a.A*(a.y-Tg[1])+HM},dmax=(smax-smin)*.55,dd=dmax;
-  for(nL=1;nL<=3;nL++){if(M(dmax,nL)>=0||nL===3){let lo=3,hi=dmax;if(M(lo,nL)>0){dd=lo;break}for(let it=0;it<24;it++){let m=(lo+hi)/2;M(m,nL)<0?lo=m:hi=m}dd=(lo+hi)/2;break}}
-  nL=Math.min(nL,3);PATCH=patch(dd);Aw=area(PATCH);okW=M(dd,nL)>-Ap.A*2;
+  for(nL=1;nL<=4;nL++){if(M(dmax,nL)>=0||nL===4){let lo=3,hi=dmax;if(M(lo,nL)>0){dd=lo;break}for(let it=0;it<24;it++){let m=(lo+hi)/2;M(m,nL)<0?lo=m:hi=m}dd=(lo+hi)/2;break}}
+  nL=Math.min(nL,4);PATCH=patch(dd);Aw=area(PATCH);okW=M(dd,nL)>-Ap.A*2;
   let At=Ap.A+2*nL*Aw.A;let ha=haP;Py=(Ap.A*Ap.y+2*nL*Aw.A*Aw.y+ha.A*(ha.x-XN))/At;
   let zs=Ap.A*t/2+ha.A*ha.y;for(let i=0;i<nL;i++)zs+=2*Aw.A*(-t/2-i*t);zc=zs/(At+ha.A)}
  let PV=[Px,Py],inMat=BEAK?!outer.some(o=>pip(PV,o))&&Math.min(...outer.map(o=>dpl(PV,o)))>=1.7+1.5:outer.some(o=>pip(PV,o))&&!SLall.some(s2=>pip(PV,s2))&&Math.min(...outer.map(o=>dpl(PV,o)))>=pr2+2,HO=Py-XN;
@@ -3596,7 +3596,7 @@ function bltG(e){
  // ===== tekshiruvlar
  let sw0=+e.sheetWidth||590,sh0=+e.sheetHeight||390,fit=Math.max(bw,bh)<=Math.max(sw0,sh0)-10&&Math.min(bw,bh)<=Math.min(sw0,sh0)-10;
  CK.push({label:`List o‘lchami`,ok:fit,detail:fit?`figura ${G(bw,0)} × ${G(bh,0)} mm listga sig‘adi`:`figura ${G(bw,0)} × ${G(bh,0)} mm listga sig‘maydi — qanot yoyilishini kamaytiring`});
- CK.push({label:`Muvozanat nuqtasi`,ok:inMat,detail:inMat?(fig===`b2`?`tayanch B-2 ning og‘irlik markazida, ustki bo‘rtig‘i ichida — qo‘shimcha yuk kerak emas`:`tayanch ${name.toLowerCase()} ${fig===`plane`||fig===`satellite`?`old uchida`:BEAK?`tumshug‘i uchida`:`boshida`} (maqsaddan ${G(Math.abs(Py-Tg[1]),1)} mm farq)`):`hisoblangan muvozanat nuqtasi materialdan tashqarida — boshqa yuk turini yoki qanot yoyilishini sinang`});
+ CK.push({label:`Muvozanat nuqtasi`,ok:inMat,detail:inMat?(fig===`b2`?`tayanch B-2 ning og‘irlik markazida, ustki bo‘rtig‘i ichida — qo‘shimcha yuk kerak emas`:`tayanch ${name.toLowerCase()} ${BEAK?{plane:`burni uchida`,satellite:`old antennasi uchida`,dragonfly:`boshi (og‘iz qismi) uchida`,butterfly:`boshi (xartumcha) uchida`}[fig]||`tumshug‘i uchida`:fig===`plane`||fig===`satellite`?`old uchida`:`boshida`} (maqsaddan ${G(Math.abs(Py-Tg[1]),1)} mm farq)`):`hisoblangan muvozanat nuqtasi materialdan tashqarida — boshqa yuk turini yoki qanot yoyilishini sinang`});
  CK.push({label:`Barqarorlik`,ok:hst>=5,detail:`og‘irlik markazi tayanch nuqtasidan ${G(hst,1)} mm pastda; 1 mm xatolik ≈ ${G(tilt,1)}° og‘ish${hst<5?(LAY?` — kam: «Osma disk» yuk turini tanlang`:` — «osilish chuqurligi»ni oshiring`):``}`});
  CK.push({label:`Yuklar`,ok:okW,detail:fig===`b2`?`yuk kerak emas — plastina o‘z og‘irlik markazidan tayanadi`:LAY?`qanot uchi qatlami ${nL} qavat, har biri ${G(Aw.A/100,1)} sm²; tik bosh bo‘lagi tayanchni plastinadan ${G(zp,0)} mm yuqoriga ko‘taradi`:`har yuk diski Ø ${G(2*Rd,1)} mm${okW?``:` — yetarli emas, tayanch nuqtasi ${G(Math.abs(Py-Tg[1]),0)} mm orqaga surildi`}`});
  CK.push({label:`O‘yiqlar`,ok:!0,detail:ow?`${SLall.length} ta o‘yiq, eni ${G(sw,1)} mm, tasma ${G(rib,1)} mm`:`o‘yiqsiz`});
