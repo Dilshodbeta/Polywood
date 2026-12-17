@@ -3663,7 +3663,7 @@ function stmG(e){
   extent:{radius:xMax*.6,height:H+40,topRadius:W,steam:!1},glueJoints:20,stageNames:[`Korpus`,`Taroqchalar va qopqoq`,`Eshik`,`Oyoqchalar`]}}
 var stmGen={id:`steamBox`,name:`Bug‘lab egish qutisi (egiluvchan faner uchun)`,description:`Egiluvchan kesikli faner tasmalarini bug‘ bilan yumshatib egish uchun quti: taroqchalarda tasmalar qirrasi bilan tik turadi, orqa devorda bug‘lagich shlangi uchun yoqali teshik, olinadigan eshik, havo va suv chiqadigan teshiklar, qiya oyoqchalar. O‘lchamlar va shlang diametri boshqariladi.`,status:`ready`,params:stmPA,defaults:stmD,presets:stmPre,validate:e=>[],generate:e=>stmG({...stmD,...e})};window.__lmXSTM=stmGen;
 /* Gidravlik ekskavator qo'li: shprislar bilan boshqariladigan 4 kanalli STEM maket */
-var hxaP=[{key:`syr`,label:`Shpris`,group:`Shpris`,type:`select`,options:[{value:`5`,label:`5 ml`},{value:`10`,label:`10 ml (tavsiya)`},{value:`20`,label:`20 ml`}],help:`Qo‘ldagi shprislarni o‘lchab, quyidagi qiymatlarni aniqlashtiring — maket shunga moslanadi.`},
+var hxaP=[{key:`variant`,label:`Variant`,group:`Model`,type:`select`,options:[{value:`full`,label:`To‘liq — 4 kanal (burilish, strela, rukoyat, cho‘mich)`},{value:`simple`,label:`Oddiy — 2 kanal (strela va rukoyat), dars uchun`}],help:`Oddiy variant: aylanuvchi platforma va cho‘mich shprisi yo‘q, cho‘mich rukoyatga qotiriladi. Kam detal, 2 juft shpris.`},{key:`syr`,label:`Shpris`,group:`Shpris`,type:`select`,options:[{value:`5`,label:`5 ml`},{value:`10`,label:`10 ml (tavsiya)`},{value:`20`,label:`20 ml`}],help:`Qo‘ldagi shprislarni o‘lchab, quyidagi qiymatlarni aniqlashtiring — maket shunga moslanadi.`},
 {key:`od`,label:`Silindr tashqi diametri`,group:`Shpris`,type:`number`,unit:`mm`,min:10,max:24,step:.1,help:`Shprisning eng keng (silindr) qismi. 0 — tanlangan shpris uchun odatiy qiymat.`},
 {key:`lb`,label:`Silindr uzunligi`,group:`Shpris`,type:`number`,unit:`mm`,min:50,max:120,step:.5,help:`Qanotchalarning orqa yuzidan nayning uchigacha. 0 — odatiy.`},
 {key:`stroke`,label:`Ishchi yo‘l`,group:`Shpris`,type:`number`,unit:`mm`,min:30,max:80,step:.5,help:`Porshen bemalol yuradigan yo‘l (shkala uzunligidan 3–5 mm kam). 0 — odatiy.`},
@@ -3674,8 +3674,8 @@ var hxaP=[{key:`syr`,label:`Shpris`,group:`Shpris`,type:`select`,options:[{value
 {key:`poseStick`,label:`Rukoyat`,group:`3D holat`,type:`number`,unit:`%`,min:0,max:100,step:1},
 {key:`poseBucket`,label:`Cho‘mich`,group:`3D holat`,type:`number`,unit:`%`,min:0,max:100,step:1},
 {key:`showSyr`,label:`Shprislarni 3D da ko‘rsatish`,group:`3D holat`,type:`bool`}],
-hxaD={...A,thickness:3,slotClearance:.1,sheetWidth:590,sheetHeight:390,syr:`10`,od:0,lb:0,stroke:0,pad:0,pin:4,poseSlew:50,poseBoom:40,poseStick:55,poseBucket:45,showSyr:!0},hxaPA=[...hxaP,...k],
-hxaPre=[{name:`10 ml shpris`,hint:`odatiy, ~45 sm uzunlik`,values:{syr:`10`}},{name:`5 ml shpris`,hint:`ixcham`,values:{syr:`5`}},{name:`20 ml shpris`,hint:`katta, kuchli`,values:{syr:`20`}}];
+hxaD={...A,variant:`full`,thickness:3,slotClearance:.1,sheetWidth:590,sheetHeight:390,syr:`10`,od:0,lb:0,stroke:0,pad:0,pin:4,poseSlew:50,poseBoom:40,poseStick:55,poseBucket:45,showSyr:!0},hxaPA=[...hxaP,...k],
+hxaPre=[{name:`10 ml shpris`,hint:`odatiy, 4 kanal`,values:{syr:`10`,variant:`full`}},{name:`Oddiy (dars uchun)`,hint:`2 kanal, 10 ml`,values:{syr:`10`,variant:`simple`}},{name:`5 ml shpris`,hint:`ixcham`,values:{syr:`5`,variant:`full`}},{name:`20 ml shpris`,hint:`katta, kuchli`,values:{syr:`20`,variant:`full`}}];
 function hxaG(e){
  const PI=Math.PI,Dg=PI/180,t=j(e,`thickness`),cl=e.slotClearance!=null?+e.slotClearance:.1;
  const SYD={5:{od:12.5,lb:62,s:42,c0:7,dp:17,fl:22},10:{od:15.8,lb:80,s:55,c0:8,dp:20,fl:26},20:{od:20.3,lb:95,s:62,c0:10,dp:24,fl:32}}[e.syr]||{od:15.8,lb:80,s:55,c0:8,dp:20,fl:26};
@@ -3691,7 +3691,7 @@ function hxaG(e){
  const segD=(p,q,r,s)=>{const c3=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);if(ln(sb(q,p))>1e-9&&ln(sb(s,r))>1e-9){const c1=c3(p,q,r),c2=c3(p,q,s),c4=c3(r,s,p),c5=c3(r,s,q);if(c1*c2<0&&c4*c5<0)return 0}return Math.min(ptS(p,r,s),ptS(q,r,s),ptS(r,p,q),ptS(s,p,q))};
  const circ2=(P0,r0,P1,r1,br)=>{const d=ln(sb(P1,P0));if(d>r0+r1||d<Math.abs(r0-r1)||d<1e-9)return null;const a=(r0*r0-r1*r1+d*d)/(2*d),h=Math.sqrt(Math.max(0,r0*r0-a*a)),u=nr(sb(P1,P0)),m=ad(P0,ml(u,a));return ad(m,ml([-u[1],u[0]],br*h))};
  // ---- kinematik sxema (10 ml uchun loyihalangan, f bilan masshtablanadi) ----
- const TT=6,KC={T:[0,TT+94*f],U:[15*f,TT+9*f],Lbm:170*f,V:sc([65,0]),H:sc([68,17]),Ls:140*f,R:sc([-26,24]),W:sc([17,22]),N:sc([130,6]),a:35*f,b:33*f,Mb:sc([-9,11])};
+ const SIM=e.variant===`simple`,TT=SIM?0:6,BFIX=-55,KC={T:[0,TT+94*f],U:[15*f,TT+9*f],Lbm:170*f,V:sc([65,0]),H:sc([68,17]),Ls:140*f,R:sc([-26,24]),W:sc([17,22]),N:sc([130,6]),a:35*f,b:33*f,Mb:sc([-9,11])};
  const SL={rl:48*f,th0:170*Dg,B:sc([-110,-70])};
  const poseF=(phd,psd,bed)=>{const P={T:KC.T,U:KC.U},pa=phd*Dg,bf=v=>ad(KC.T,ro(v,pa));P.pa=pa;P.bf=bf;P.K=bf([KC.Lbm,0]);P.V=bf(KC.V);P.H=bf(KC.H);const sa=pa+psd*Dg,sf=v=>ad(P.K,ro(v,sa));P.sa=sa;P.sf=sf;P.Q=sf([KC.Ls,0]);P.R=sf(KC.R);P.W=sf(KC.W);P.N=sf(KC.N);const ba=sa+bed*Dg,bk=v=>ad(P.Q,ro(v,ba));P.ba=ba;P.bk=bk;P.M=bk(KC.Mb);P.J=circ2(P.N,KC.a,P.M,KC.b,1);return P};
  const inS=l=>l>=L0-.01&&l<=L0+SS+.01;
@@ -3699,7 +3699,7 @@ function hxaG(e){
  const rB=cRange(x=>ln(sb(poseF(x,-90,0).V,KC.U)),-60,90,.25)||[-15,40],rS=cRange(x=>{const P=poseF(15,x,0);return ln(sb(P.R,P.H))},-175,0,.25)||[-110,-30],rK=cRange(x=>{const P=poseF(15,-90,x);return P.J?ln(sb(P.J,P.W)):NaN},-200,60,.25)||[-120,0];
  const slL=th=>{const a=SL.th0+th*Dg;return[SL.rl*Math.cos(a),SL.rl*Math.sin(a)]},rT=cRange(x=>ln(sb(slL(x),SL.B)),-80,80,.25)||[-40,40];
  const pc=(v,r)=>r[0]+(r[1]-r[0])*Math.max(0,Math.min(100,+v))/100;
- const phA=pc(e.poseBoom,rB),psA=pc(e.poseStick,rS),beA=pc(e.poseBucket,rK),thA=pc(e.poseSlew,rT),PP=poseF(phA,psA,beA);
+ const phA=pc(e.poseBoom,rB),psA=pc(e.poseStick,rS),beA=SIM?BFIX:pc(e.poseBucket,rK),thA=SIM?0:pc(e.poseSlew,rT),PP=poseF(phA,psA,beA);
  // ---- detallar ----
  const parts=[],CK=[],base={thickness:t,material:`plywood`,look:`sand`};let ord=0;
  const push=(id,name,group,regs,eng,pl,ex,st,info,extra)=>parts.push({...base,...(extra||{}),id,name,group,regions:regs.map(r=>Array.isArray(r)?{outer:r,holes:[]}:r).map(r=>({outer:plCcw(r.outer),holes:(r.holes||[]).map(h=>plCcw(h))})),engraveLines:eng||[],placement:pl,explode:ex,stage:st,order:ord++,info:info||[]});
@@ -3714,19 +3714,20 @@ function hxaG(e){
  const slotsAt=(x0,x1,y,n,w)=>{let o=[];for(let i=0;i<n;i++){let x=x0+(x1-x0)*(i+.5)/n;o.push(te(x-(w+cl)/2,y-(t+cl)/2,x+(w+cl)/2,y+(t+cl)/2))}return o};
  const RF=Math.max(.85,Math.min(1.25,f));
  // === 1. Taglik ===
- const BX0=-235*f-20,BX1=110*f,BZ=Math.max(85*f,70),rlx=[BX0+30,BX1-25],railZ=[-BZ+14,BZ-14];
- const rackX=[BX0+18,BX0+18+XF-10],rackZ=[-1.5,-.5,.5,1.5].map(i=>i*(OD+9)),rkW=4*(OD+9)+20,rkH=OD/2+10,rkT=2*(OD+9)+1;
- const baseHoles=[hole([0,0]),hole([SL.B[0],-SL.B[1]])];
- const hP=[[0,0],[SL.B[0],-SL.B[1]]],rX=z=>[0,1,2,3].map(i=>rlx[0]+(rlx[1]-rlx[0])*(i+.5)/4).filter(x=>hP.every(h=>Math.hypot(x-h[0],-z-h[1])>14));
+ const BX0=SIM?-150*f-20:-235*f-20,BX1=110*f,BZ=Math.max(85*f,70),rlx=[BX0+30,BX1-25],railZ=[-BZ+14,BZ-14];
+ const rackX=[BX0+18,BX0+18+XF-10],rackZ=(SIM?[-.5,.5]:[-1.5,-.5,.5,1.5]).map(i=>i*(OD+9)),rkW=(SIM?2:4)*(OD+9)+20,rkH=OD/2+10,rkT=(SIM?1:2)*(OD+9)+1;
+ const twX=[-39*f,37*f],twSl=[hs+1.5,-(hs+1.5)].flatMap(z=>slotsAt(twX[0]+4,twX[1]-4,-z,2,12)),c3Sl=te(-26*f-(t+cl)/2,-6-cl/2,-26*f+(t+cl)/2,6+cl/2);
+ const baseHoles=SIM?[...twSl,c3Sl]:[hole([0,0]),hole([SL.B[0],-SL.B[1]])];
+ const hP=SIM?[[0,-hs],[0,hs],[-26*f,0]]:[[0,0],[SL.B[0],-SL.B[1]]],rX=z=>[0,1,2,3].map(i=>rlx[0]+(rlx[1]-rlx[0])*(i+.5)/4).filter(x=>hP.every(h=>Math.hypot(x-h[0],-z-h[1])>14));
  const railSlots=railZ.flatMap(z=>rX(z).map(x=>te(x-(16+cl)/2,-z-(t+cl)/2,x+(16+cl)/2,-z+(t+cl)/2)));
  const rackSlots=rackX.flatMap(x=>[-1,1].map(s2=>te(x-(t+cl)/2,-s2*rkT-8-cl/2,x+(t+cl)/2,-s2*rkT+8+cl/2)));
- push(`A1`,`Taglik`,`01 Taglik va platforma`,D2([poly([[BX0,-BZ],[BX1,-BZ],[BX1,BZ],[BX0,BZ]])],[...baseHoles,...railSlots,...rackSlots]),[C(0,0,SL.rl+12,60)],free([0,-t/2,0],[1,0,0],[0,0,-1],[0,1,0]),[0,-40,0],0,[{label:`O‘lcham`,value:`${G(BX1-BX0,0)} × ${G(2*BZ,0)} mm`},{label:`Belgilar`,value:`aylana — platforma joyi; orqada 4 ta boshqaruv shprisi tokchasi`}]);
+ push(`A1`,`Taglik`,`01 Taglik va platforma`,D2([poly([[BX0,-BZ],[BX1,-BZ],[BX1,BZ],[BX0,BZ]])],[...baseHoles,...railSlots,...rackSlots]),SIM?[]:[C(0,0,SL.rl+12,60)],free([0,-t/2,0],[1,0,0],[0,0,-1],[0,1,0]),[0,-40,0],0,[{label:`O‘lcham`,value:`${G(BX1-BX0,0)} × ${G(2*BZ,0)} mm`},{label:`Belgilar`,value:`aylana — platforma joyi; orqada 4 ta boshqaruv shprisi tokchasi`}]);
  railZ.forEach((z,i)=>push(`A${2+i}`,`Taglik qovurg‘asi ${i+1}`,`01 Taglik va platforma`,U2([te(rlx[0]-10,-t-14,rlx[1]+10,-t)],rX(z).map(x=>te(x-8,-t-.01,x+8,0))),[],free([0,0,z],[1,0,0],[0,1,0],[0,0,1]),[0,-60,0],0,[{label:`Vazifasi`,value:`taglikni bikr qiladi va 14 mm ko‘taradi — bolt kallagi stolga tegmaydi`}]));
- push(`A4`,`Aylanish halqasi`,`01 Taglik va platforma`,D2([C(0,0,16,40)],[hole([0,0])]),[],free([0,t/2,0],[1,0,0],[0,0,-1],[0,1,0]),[0,-20,0],0,[{label:`Vazifasi`,value:`taglikka markazlab yopishtiriladi; platforma shu halqa ustida aylanadi`}]);
+ if(!SIM)push(`A4`,`Aylanish halqasi`,`01 Taglik va platforma`,D2([C(0,0,16,40)],[hole([0,0])]),[],free([0,t/2,0],[1,0,0],[0,0,-1],[0,1,0]),[0,-20,0],0,[{label:`Vazifasi`,value:`taglikka markazlab yopishtiriladi; platforma shu halqa ustida aylanadi`}]);
  // === 2. Platforma (aylanadigan disk) ===
- const RT=SL.rl+10,twX=[-39*f,37*f],twSl=[hs+1.5,-(hs+1.5)].flatMap(z=>slotsAt(twX[0]+4,twX[1]-4,-z,2,12));
+ const RT=SL.rl+10;
  const LL=slL(0); // richag nuqtasi (platforma lokal), z = LL[1]
- push(`B1`,`Aylanuvchi platforma`,`01 Taglik va platforma`,D2([C(0,0,RT,72)],[hole([0,0]),hole([LL[0],-LL[1]]),...twSl,te(-26*f-(t+cl)/2,-6-cl/2,-26*f+(t+cl)/2,6+cl/2)]),[],free(ry([0,TT-t/2,0],TH),ry([1,0,0],TH),ry([0,0,-1],TH),ry([0,1,0],TH)),[0,-10,0],1,[{label:`Diametr`,value:`${G(2*RT,0)} mm`},{label:`Richag teshigi`,value:`markazdan ${G(SL.rl,0)} mm — burilish shprisi shu yerga ulanadi`}]);
+ if(!SIM)push(`B1`,`Aylanuvchi platforma`,`01 Taglik va platforma`,D2([C(0,0,RT,72)],[hole([0,0]),hole([LL[0],-LL[1]]),...twSl,te(-26*f-(t+cl)/2,-6-cl/2,-26*f+(t+cl)/2,6+cl/2)]),[],free(ry([0,TT-t/2,0],TH),ry([1,0,0],TH),ry([0,0,-1],TH),ry([0,1,0],TH)),[0,-10,0],1,[{label:`Diametr`,value:`${G(2*RT,0)} mm`},{label:`Richag teshigi`,value:`markazdan ${G(SL.rl,0)} mm — burilish shprisi shu yerga ulanadi`}]);
  // === 3. Minora (2 ta tik plastina) ===
  const towerOut=U2([cap(KC.T,[-28*f,TT+12],11*RF),cap(KC.T,[26*f,TT+12],11*RF),cap(KC.U,[26*f,TT+12],9*RF),te(twX[0],TT,twX[1],TT+16*f)],[]);
  const towerReg=D2(U2(I2(towerOut,[te(-400,TT,400,800)]),tabsOn(twX[0]+4,twX[1]-4,TT,2,12)),[hole(KC.T),hole(KC.U)]);
@@ -3741,8 +3742,8 @@ function hxaG(e){
  [1,-1].forEach((s2,i)=>push(`D${i+1}`,`Strela plastinasi ${i?`(chap)`:`(o‘ng)`}`,`03 Strela`,boomReg,[[F(25*f,0),F(btx-15,0)].map(p=>p)],side(PP.T,PP.pa,s2*(hb+1.5),1),[0,30,s2*30],2,[{label:`Uzunligi`,value:`${G(KC.Lbm,0)} mm (o‘qdan o‘qqacha)`}]));
  push(`D3`,`Strela bog‘ichi`,`03 Strela`,U2([te(-hb+.05,-5+.3,hb-.05,5-.3)],[te(-hb-t,-4,-hb+.1,4),te(hb-.1,-4,hb+t,4)]),[],(()=>{const o=PP.bf([btx,bty]),ux=[Math.cos(PP.pa),Math.sin(PP.pa),0],uy=[-Math.sin(PP.pa),Math.cos(PP.pa),0];return free(ry([o[0],o[1],0],TH),ry([0,0,1],TH),ry(uy,TH),ry([-ux[0],-ux[1],0],TH))})(),[0,30,0],2,[{label:`Vazifasi`,value:`strela plastinalarini bir-biridan ${G(GG,1)} mm masofada ushlaydi`}]);
  // === 5. Rukoyat (stick), lokal: K dan Q ga x ===
- const stOut=U2([cap(KC.R,[0,0],9*RF),cap([0,0],[KC.Ls,0],9*RF),cap(sc([8,4]),KC.W,8*RF),cap(sc([112,0]),KC.N,6.5)],[]),stx=80*f;
- const stReg=D2(stOut,[hole([0,0]),hole([KC.Ls,0]),hole(KC.R),hole(KC.W),C(KC.N[0],KC.N[1],cph/2,16),te(stx-(t+cl)/2,-5,stx+(t+cl)/2,5)]);
+ const MF=ad([KC.Ls,0],ro(KC.Mb,BFIX*Dg)),stOut=U2([cap(KC.R,[0,0],9*RF),cap([0,0],[KC.Ls,0],9*RF),...(SIM?[cap([KC.Ls,0],MF,7*RF)]:[cap(sc([8,4]),KC.W,8*RF),cap(sc([112,0]),KC.N,6.5)])],[]),stx=80*f;
+ const stReg=D2(stOut,[hole([0,0]),hole([KC.Ls,0]),hole(KC.R),...(SIM?[hole(MF)]:[hole(KC.W),C(KC.N[0],KC.N[1],cph/2,16)]),te(stx-(t+cl)/2,-5,stx+(t+cl)/2,5)]);
  [1,-1].forEach((s2,i)=>push(`E${i+1}`,`Rukoyat plastinasi ${i?`(chap)`:`(o‘ng)`}`,`04 Rukoyat`,stReg,[],side(PP.K,PP.sa,s2*(hs+1.5),1),[0,40,s2*45],3,[{label:`Uzunligi`,value:`${G(KC.Ls,0)} mm`},{label:`N teshigi`,value:`Ø ${G(cph,1)} — kalta shtift shu yerga yopishtiriladi (zich)`}]));
  push(`E3`,`Rukoyat bog‘ichi`,`04 Rukoyat`,U2([te(-hs+.05,-5+.3,hs-.05,5-.3)],[te(-hs-t,-4,-hs+.1,4),te(hs-.1,-4,hs+t,4)]),[],(()=>{const o=PP.sf([stx,0]),ux=[Math.cos(PP.sa),Math.sin(PP.sa),0],uy=[-Math.sin(PP.sa),Math.cos(PP.sa),0];return free(ry([o[0],o[1],0],TH),ry([0,0,1],TH),ry(uy,TH),ry([-ux[0],-ux[1],0],TH))})(),[0,40,0],3,[]);
  // === 6. Cho'mich (bucket), lokal: Q markaz ===
@@ -3763,14 +3764,14 @@ function hxaG(e){
  // === 7. Cho'mich bo'g'inlari ===
  const Jl=PP.J||ad(PP.N,[0,KC.a]);
  const dogReg=D2([cap([0,0],[KC.a,0],6.5)],[C(0,0,ph/2,20),C(KC.a,0,ph/2,20)]),dA=Math.atan2(Jl[1]-PP.N[1],Jl[0]-PP.N[0]);
- [1,-1].forEach((s2,i)=>push(`G${i+1}`,`Yon bo‘g‘in (rukoyatdan) ${i+1}`,`06 Cho‘mich bo‘g‘inlari`,dogReg,[],side(PP.N,dA,s2*(hd+1.5),1),[0,20,s2*25],5,[{label:`Uzunligi`,value:`${G(KC.a,1)} mm (o‘qdan o‘qqacha)`}]));
+ if(!SIM)[1,-1].forEach((s2,i)=>push(`G${i+1}`,`Yon bo‘g‘in (rukoyatdan) ${i+1}`,`06 Cho‘mich bo‘g‘inlari`,dogReg,[],side(PP.N,dA,s2*(hd+1.5),1),[0,20,s2*25],5,[{label:`Uzunligi`,value:`${G(KC.a,1)} mm (o‘qdan o‘qqacha)`}]));
  const lkReg=D2([cap([0,0],[KC.b,0],6.5)],[hole([0,0]),hole([KC.b,0])]),lA=Math.atan2(PP.M[1]-Jl[1],PP.M[0]-Jl[0]);
- [1,-1].forEach((s2,i)=>push(`H${i+1}`,`Cho‘mich bo‘g‘ini ${i+1}`,`06 Cho‘mich bo‘g‘inlari`,lkReg,[],side(Jl,lA,s2*(hk-1.5),1),[0,20,s2*15],5,[{label:`Uzunligi`,value:`${G(KC.b,1)} mm`}]));
+ if(!SIM)[1,-1].forEach((s2,i)=>push(`H${i+1}`,`Cho‘mich bo‘g‘ini ${i+1}`,`06 Cho‘mich bo‘g‘inlari`,lkReg,[],side(Jl,lA,s2*(hk-1.5),1),[0,20,s2*15],5,[{label:`Uzunligi`,value:`${G(KC.b,1)} mm`}]));
  // === 8. Shpris ushlagichlari (har biri 3 qavat) va tovon qisqichlari ===
  const zipN=(x,y)=>te(x-2.6,y-.01,x+2.6,y+2);
  const holderReg=()=>D2(U2([poly([[-6,-7],[XF+3.2,-7],[XF+3.2,7],[-6,7]]),C(0,0,7,28)],[]),[hole([0,0]),te(XF-2.3,1,XF+.3,7.5),zipN(XF-12,-7),zipN(Math.max(8,XF-LB+30),-7)]);
  const clipReg=()=>D2([poly([[-9.5,-5.5],[5.5,-5.5],[5.5,EE-4],[-4.3,EE-4],[-4.3,EE-DP/2-.3],[-6.7,EE-DP/2-.3],[-6.7,EE-DP/2+2.5],[-9.5,EE-DP/2+2.5]])],[hole([0,0]),te(-9.1,-5.51,-5.3,-3.5)]);
- const ACT=[{k:`S`,nm:`Burilish`,A:null,P:null,sd:1,st:1},{k:`B`,nm:`Strela`,sd:-1,st:2},{k:`R`,nm:`Rukoyat`,sd:1,st:3},{k:`K`,nm:`Cho‘mich`,sd:1,st:5}];
+ const ACT=[{k:`S`,nm:`Burilish`,A:null,P:null,sd:1,st:1},{k:`B`,nm:`Strela`,sd:-1,st:2},{k:`R`,nm:`Rukoyat`,sd:1,st:3},{k:`K`,nm:`Cho‘mich`,sd:1,st:5}].filter(a=>!SIM||a.k===`B`||a.k===`R`);
  // 3D: aktuator tekisligi. Yon ko'rinishdagilar uchun z=0 tekislik, burilish uchun gorizontal
  const actFrame=(a)=>{ // returns {A3,ux3,uy3,uz3} 3D: A nuqta, ux — A->P, uy — o'qqa tomon (normal*side), uz
   if(a.k===`S`){const Bw=[SL.B[0],0,SL.B[1]],Lp=slL(thA),Lr=[Lp[0],0,Lp[1]];
@@ -3786,23 +3787,23 @@ function hxaG(e){
  rackX.forEach((x,i)=>{const notch=rackZ.map(z=>C(z,rkH+2,OD/2+.25,36)),cut=rackZ.map(z=>te(z-OD/2-.25,rkH+2,z+OD/2+.25,rkH+OD+5));
   push(`K${i+1}`,`Boshqaruv tokchasi ${i+1}`,`08 Boshqaruv pulti`,D2(U2([te(-rkW/2,0,rkW/2,rkH+OD/2)],[-1,1].map(s2=>te(s2*rkT-8,-t,s2*rkT+8,.01))),[...notch,...cut,...rackZ.map(z=>zipN(z,0))]),i?[]:rackZ.map((z,q)=>[...Array(q+1)].map((_,r)=>[F(z-1.5*q+3*r,rkH-6),F(z-1.5*q+3*r,rkH-2)])).flat(),free([x,0,0],[0,0,1],[0,1,0],[-1,0,0]),[0,40,0],6,[{label:`Uyalar`,value:`4 ta Ø ${G(OD+.5,1)} — boshqaruv shprislari (belgilar: I — burilish, II — strela, III — rukoyat, IIII — cho‘mich)`}])});
  // === 10. Shayba va qalpoqchalar ===
- const pinsS=[[`T`,`Strela o‘qi`,[[hb,hb+3],[hs,hs+3]],[[-hb,hb]],2],[`U`,`Strela shprisi (pastki)`,[[hs,hs+3]],[[4.5,hs]],2],[`V`,`Strela shprisi (yuqori)`,[[hb,hb+3]],[[4.5,hb]],2],[`H`,`Rukoyat shprisi (strelada)`,[[hb,hb+3]],[[4.5,hb]],2],[`K`,`Rukoyat o‘qi`,[[hb,hb+3],[hs,hs+3]],[[-hb,hb]],3],[`R`,`Rukoyat shprisi (richagda)`,[[hs,hs+3]],[[4.5,hs]],3],[`W`,`Cho‘mich shprisi (rukoyatda)`,[[hs,hs+3]],[[4.5,hs]],3],[`Q`,`Cho‘mich o‘qi`,[[hk,hk+3],[hs,hs+3]],[],4],[`J`,`Bo‘g‘inlar tuguni`,[[hk-3,hk],[hd,hd+3]],[[4.5,hk-3],[hk,hd]],5],[`M`,`Cho‘mich bo‘g‘ini`,[[hk-3,hk],[hk,hk+3]],[[-(hk-3),hk-3]],5]];
+ const pinsS=[[`T`,`Strela o‘qi`,[[hb,hb+3],[hs,hs+3]],[[-hb,hb]],2],[`U`,`Strela shprisi (pastki)`,[[hs,hs+3]],[[4.5,hs]],2],[`V`,`Strela shprisi (yuqori)`,[[hb,hb+3]],[[4.5,hb]],2],[`H`,`Rukoyat shprisi (strelada)`,[[hb,hb+3]],[[4.5,hb]],2],[`K`,`Rukoyat o‘qi`,[[hb,hb+3],[hs,hs+3]],[[-hb,hb]],3],[`R`,`Rukoyat shprisi (richagda)`,[[hs,hs+3]],[[4.5,hs]],3],[`W`,`Cho‘mich shprisi (rukoyatda)`,[[hs,hs+3]],[[4.5,hs]],3],[`Q`,`Cho‘mich o‘qi`,[[hk,hk+3],[hs,hs+3]],[],4],[`J`,`Bo‘g‘inlar tuguni`,[[hk-3,hk],[hd,hd+3]],[[4.5,hk-3],[hk,hd]],5],[`M`,`Cho‘mich bo‘g‘ini`,[[hk-3,hk],[hk,hk+3]],[[-(hk-3),hk-3]],5]].filter(r=>!SIM||![`W`,`J`,`M`].includes(r[0]));if(SIM)pinsS.push([`M`,`Cho‘michni qotiruvchi o‘q`,[[hk,hk+3],[hs,hs+3]],[[-hk,hk]],4]);
  let nWs=0,pinRows=[];const wReg=D2([C(0,0,6,28)],[hole([0,0])]);
  const wPos=[];pinsS.forEach(([pn,nm,plates,gaps,st])=>{let tot=0;gaps.forEach(([z0,z1])=>{const sym=z0>=0,w=z1-z0,n=Math.floor((w-.2)/3);for(let q=0;q<n;q++){const zc=z0+(w-n*3)/2+1.5+3*q;wPos.push([pn,zc,st]);if(sym)wPos.push([pn,-zc,st]);tot+=sym?2:1}});
   const zmax=Math.max(...plates.map(p=>p[1]));nWs+=tot;pinRows.push({pn,nm,len:2*zmax+2*t+2,wash:tot})});
  // burilish shtiftlari
- pinRows.push({pn:`S1`,nm:`Burilish: platforma markazi (bolt)`,len:2*t+t+8,wash:0},{pn:`S2`,nm:`Burilish shprisi (taglikda)`,len:4*t+9+t+2,wash:4},{pn:`S3`,nm:`Burilish shprisi (platforma richagida)`,len:t+2*t+9+t+2,wash:2});nWs+=6;
+ if(!SIM)pinRows.push({pn:`S1`,nm:`Burilish: platforma markazi (bolt)`,len:2*t+t+8,wash:0},{pn:`S2`,nm:`Burilish shprisi (taglikda)`,len:4*t+9+t+2,wash:4},{pn:`S3`,nm:`Burilish shprisi (platforma richagida)`,len:t+2*t+9+t+2,wash:2});if(!SIM)nWs+=6;
  const pinW=pn=>{const P3=pn===`S2`?null:PP[pn];return P3};
  wPos.forEach(([pn,zc,st],i)=>{let p=pn===`J`?Jl:PP[pn];push(`W${String(i+1).padStart(2,`0`)}`,`Shayba (${pn})`,`09 Shayba va qalpoqchalar`,wReg,[],side(p,0,zc,1),[0,0,zc>0?20:-20],st,[])});
- for(let q=0;q<4;q++)push(`WS${q+1}`,`Shayba (burilish, taglikda)`,`09 Shayba va qalpoqchalar`,wReg,[],free([SL.B[0],1.5+3*q,SL.B[1]],[1,0,0],[0,0,-1],[0,1,0]),[0,10,0],1,[]);
+ if(!SIM)for(let q=0;q<4;q++)push(`WS${q+1}`,`Shayba (burilish, taglikda)`,`09 Shayba va qalpoqchalar`,wReg,[],free([SL.B[0],1.5+3*q,SL.B[1]],[1,0,0],[0,0,-1],[0,1,0]),[0,10,0],1,[]);
  const Lr0=slL(thA);
- for(let q=0;q<2;q++)push(`WS${5+q}`,`Shayba (burilish, platformada)`,`09 Shayba va qalpoqchalar`,wReg,[],free([Lr0[0],TT+1.5+3*q,Lr0[1]],[1,0,0],[0,0,-1],[0,1,0]),[0,10,0],1,[]);
+ if(!SIM)for(let q=0;q<2;q++)push(`WS${5+q}`,`Shayba (burilish, platformada)`,`09 Shayba va qalpoqchalar`,wReg,[],free([Lr0[0],TT+1.5+3*q,Lr0[1]],[1,0,0],[0,0,-1],[0,1,0]),[0,10,0],1,[]);
  const capReg=D2([C(0,0,5.5,24)],[C(0,0,cph/2,16)]);let nCap=0;
  pinsS.forEach(([pn,nm,plates,gaps,st])=>{const zmax=Math.max(...plates.map(p=>p[1])),p=pn===`J`?Jl:PP[pn];[1,-1].forEach(s2=>push(`Z${String(++nCap).padStart(2,`0`)}`,`Shtift qalpoqchasi (${pn})`,`09 Shayba va qalpoqchalar`,capReg,[],side(p,0,s2*(zmax+1.5),1),[0,0,s2*30],6,nCap>1?[]:[{label:`Vazifasi`,value:`shtift uchiga zich kiydirib yopishtiriladi (teshik Ø ${G(cph,1)}) — o‘q chiqib ketmaydi`}]))});
- [1,-1].forEach(s2=>push(`Z${String(++nCap).padStart(2,`0`)}`,`Shtift qalpoqchasi (N)`,`09 Shayba va qalpoqchalar`,capReg,[],side(PP.N,0,s2*(hd+4.5),1),[0,0,s2*30],6,[]));
- push(`Z${String(++nCap).padStart(2,`0`)}`,`Shtift qalpoqchasi (burilish, taglik)`,`09 Shayba va qalpoqchalar`,capReg,[],free([SL.B[0],12+9+1.5,SL.B[1]],[1,0,0],[0,0,-1],[0,1,0]),[0,30,0],6,[]);
- push(`Z${String(++nCap).padStart(2,`0`)}`,`Shtift qalpoqchasi (burilish, platforma)`,`09 Shayba va qalpoqchalar`,capReg,[],free([Lr0[0],12+9+1.5,Lr0[1]],[1,0,0],[0,0,-1],[0,1,0]),[0,30,0],6,[]);
- pinRows.push({pn:`N`,nm:`Yon bo‘g‘in shtiftlari (2 ta kalta, rukoyatga yopishtiriladi)`,len:t+.5+t+3,wash:0});
+ if(!SIM)[1,-1].forEach(s2=>push(`Z${String(++nCap).padStart(2,`0`)}`,`Shtift qalpoqchasi (N)`,`09 Shayba va qalpoqchalar`,capReg,[],side(PP.N,0,s2*(hd+4.5),1),[0,0,s2*30],6,[]));
+ if(!SIM)push(`Z${String(++nCap).padStart(2,`0`)}`,`Shtift qalpoqchasi (burilish, taglik)`,`09 Shayba va qalpoqchalar`,capReg,[],free([SL.B[0],12+9+1.5,SL.B[1]],[1,0,0],[0,0,-1],[0,1,0]),[0,30,0],6,[]);
+ if(!SIM)push(`Z${String(++nCap).padStart(2,`0`)}`,`Shtift qalpoqchasi (burilish, platforma)`,`09 Shayba va qalpoqchalar`,capReg,[],free([Lr0[0],12+9+1.5,Lr0[1]],[1,0,0],[0,0,-1],[0,1,0]),[0,30,0],6,[]);
+ if(!SIM)pinRows.push({pn:`N`,nm:`Yon bo‘g‘in shtiftlari (2 ta kalta, rukoyatga yopishtiriladi)`,len:t+.5+t+3,wash:0});
  // === 11. Shprislar (faqat 3D, kesilmaydi) ===
  if(e.showSyr!==!1&&e.showSyr!==`false`)ACT.forEach((a,ai)=>{const fr=actFrame(a),s=Math.max(0,Math.min(SS,a.s)),ax=(xi,dz)=>{const p=[0,1,2].map(i=>fr.A3[i]+fr.ux3[i]*xi+fr.uy3[i]*EE+fr.uz3[i]*(dz||0));return p};
   const ez=fr.ux3,ex2=fr.uy3,ey2=cr(ez,ex2),mk=(id,nm,reg,len2,xi,look)=>parts.push({id,name:nm,group:`10 Shprislar (do‘kondan)`,material:`buy`,look,thickness:len2,regions:reg.map(r=>({outer:plCcw(r),holes:[]})),engraveLines:[],placement:free(ax(xi),ex2,ey2,ez),explode:[0,30,0],stage:a.st,order:ord++,info:[]});
@@ -3817,19 +3818,19 @@ function hxaG(e){
  const XC=(BX0+Math.max(BX1,KC.Lbm+KC.Ls))/2;parts.forEach(p=>{p.placement.pos=[p.placement.pos[0]-XC,p.placement.pos[1]+14+t,p.placement.pos[2]]});
  // ---- tekshiruvlar ----
  const PR=6.2,actB=(A,P,sd)=>{const l=ln(sb(P,A)),u=nr(sb(P,A)),n=ml([-u[1],u[0]],sd*EE),at=xi=>ad(ad(A,ml(u,xi)),n),pl=xi=>ad(A,ml(u,xi)),s=l-L0;return[[at(-12),at(XF),OD/2],[at(XF),at(XF+C0+s),OD*.42],[at(XF+C0+s),at(XF+C0+s+2),DP/2],[pl(1),pl(XF-3.8),7],[pl(l-4),pl(l),5.5]]};
- let hitN=0,hitEx=``,nPose=0;for(let i=0;i<=4;i++)for(let jj=0;jj<=6;jj++)for(let q=0;q<=6;q++){const P=poseF(rB[0]+(rB[1]-rB[0])*i/4,rS[0]+(rS[1]-rS[0])*jj/6,rK[0]+(rK[1]-rK[0])*q/6);nPose++;if(!P.J){hitN++;continue}
-  const bods={boom:actB(P.U,P.V,-1),stick:actB(P.H,P.R,1),bucket:actB(P.W,P.J,1)},own={boom:[`U`,`V`],stick:[`H`,`R`],bucket:[`W`,`J`]},pins=[`T`,`U`,`V`,`K`,`H`,`R`,`Q`,`W`,`J`,`M`];
+ let hitN=0,hitEx=``,nPose=0;for(let i=0;i<=4;i++)for(let jj=0;jj<=6;jj++)for(let q=0;q<=(SIM?0:6);q++){const P=poseF(rB[0]+(rB[1]-rB[0])*i/4,rS[0]+(rS[1]-rS[0])*jj/6,SIM?BFIX:rK[0]+(rK[1]-rK[0])*q/6);nPose++;if(!SIM&&!P.J){hitN++;continue}
+  const bods=SIM?{boom:actB(P.U,P.V,-1),stick:actB(P.H,P.R,1)}:{boom:actB(P.U,P.V,-1),stick:actB(P.H,P.R,1),bucket:actB(P.W,P.J,1)},own={boom:[`U`,`V`],stick:[`H`,`R`],bucket:[`W`,`J`]},pins=SIM?[`T`,`U`,`V`,`K`,`H`,`R`,`Q`,`M`]:[`T`,`U`,`V`,`K`,`H`,`R`,`Q`,`W`,`J`,`M`];
   for(const nm in bods)for(const c of bods[nm])for(const pn of pins){if(own[nm].includes(pn))continue;if(segD(c[0],c[1],P[pn],P[pn])-c[2]-PR<0){hitN++;hitEx=hitEx||`${nm} ~ ${pn}`}}
-  const Lw={L2:[[`minora`,[[P.T,[-28*f,TT+12],11*RF],[P.T,[26*f,TT+12],11*RF],[P.U,[26*f,TT+12],9*RF]]],[`rukoyat`,[[P.R,P.K,9*RF],[P.K,P.Q,9*RF],[P.sf(sc([8,4])),P.W,8*RF]]]],L1:[[`strela`,[[P.T,P.bf(bB),11*RF],[P.bf(bB),P.K,10*RF],[P.bf(sc([55,8])),P.H,8*RF],[P.T,P.V,9*RF]]],[`cho‘mich`,[[P.Q,P.bk(sc([0,-30])),11*f],[P.bk(sc([0,-30])),P.bk(sc([30,-38])),9*f],[P.Q,P.M,7*RF]]]]},SPN={T:[`L1`,`L2`],U:[`L1`,`L2`],K:[`L1`,`L2`],R:[`L1`,`L2`],Q:[`L1`,`L2`],W:[`L1`,`L2`],J:[`L1`,`L2`],M:[`L1`],V:[`L1`],H:[`L1`]},OWN={T:[`minora`,`strela`],U:[`minora`],K:[`strela`,`rukoyat`],R:[`rukoyat`],Q:[`rukoyat`,`cho‘mich`],W:[`rukoyat`],J:[],M:[`cho‘mich`],V:[`strela`],H:[`strela`]};
+  const Lw={L2:[[`minora`,[[P.T,[-28*f,TT+12],11*RF],[P.T,[26*f,TT+12],11*RF],[P.U,[26*f,TT+12],9*RF]]],[`rukoyat`,[[P.R,P.K,9*RF],[P.K,P.Q,9*RF],...(SIM?[[P.Q,P.M,7*RF]]:[[P.sf(sc([8,4])),P.W,8*RF]])]]],L1:[[`strela`,[[P.T,P.bf(bB),11*RF],[P.bf(bB),P.K,10*RF],[P.bf(sc([55,8])),P.H,8*RF],[P.T,P.V,9*RF]]],[`cho‘mich`,[[P.Q,P.bk(sc([0,-30])),11*f],[P.bk(sc([0,-30])),P.bk(sc([30,-38])),9*f],[P.Q,P.M,7*RF]]]]},SPN={T:[`L1`,`L2`],U:[`L1`,`L2`],K:[`L1`,`L2`],R:[`L1`,`L2`],Q:[`L1`,`L2`],W:[`L1`,`L2`],J:[`L1`,`L2`],M:[`L1`],V:[`L1`],H:[`L1`]},OWN={T:[`minora`,`strela`],U:[`minora`],K:[`strela`,`rukoyat`],R:[`rukoyat`],Q:[`rukoyat`,`cho‘mich`],W:[`rukoyat`],J:[],M:[`cho‘mich`],V:[`strela`],H:[`strela`]};
   for(const ly in Lw){const ps=Lw[ly];for(const [n1,c1] of ps)for(const pn in SPN){if(!SPN[pn].includes(ly)||OWN[pn].includes(n1))continue;for(const c of c1)if(segD(c[0],c[1],P[pn],P[pn])-c[2]-PR<0){hitN++;hitEx=hitEx||`${n1} ~ ${pn}`}}
    for(const c of ps[0][1])for(const d of ps[1][1])if(segD(c[0],c[1],d[0],d[1])-c[2]-d[2]<0){hitN++;hitEx=hitEx||`${ps[0][0]} ~ ${ps[1][0]}`}}
-  const ks=Object.keys(bods);for(let a2=0;a2<3;a2++)for(let b2=a2+1;b2<3;b2++)for(const c of bods[ks[a2]])for(const d of bods[ks[b2]])if(segD(c[0],c[1],d[0],d[1])-c[2]-d[2]<0){hitN++;hitEx=hitEx||`${ks[a2]} ~ ${ks[b2]}`}}
- CK.push({label:`Harakat diapazoni`,ok:rB[1]-rB[0]>40&&rS[1]-rS[0]>60&&rK[1]-rK[0]>80,detail:`strela ${G(rB[0],0)}°…${G(rB[1],0)}°, rukoyat ${G(rS[1]-rS[0],0)}°, cho‘mich ${G(rK[1]-rK[0],0)}°, burilish ${G(rT[0],0)}°…${G(rT[1],0)}°`});
+  const ks=Object.keys(bods);for(let a2=0;a2<ks.length;a2++)for(let b2=a2+1;b2<ks.length;b2++)for(const c of bods[ks[a2]])for(const d of bods[ks[b2]])if(segD(c[0],c[1],d[0],d[1])-c[2]-d[2]<0){hitN++;hitEx=hitEx||`${ks[a2]} ~ ${ks[b2]}`}}
+ CK.push({label:`Harakat diapazoni`,ok:rB[1]-rB[0]>40&&rS[1]-rS[0]>60&&(SIM||rK[1]-rK[0]>80),detail:SIM?`strela ${G(rB[0],0)}°…${G(rB[1],0)}°, rukoyat ${G(rS[1]-rS[0],0)}°; cho‘mich rukoyatga qotirilgan`:`strela ${G(rB[0],0)}°…${G(rB[1],0)}°, rukoyat ${G(rS[1]-rS[0],0)}°, cho‘mich ${G(rK[1]-rK[0],0)}°, burilish ${G(rT[0],0)}°…${G(rT[1],0)}°`});
  CK.push({label:`To‘qnashuv`,ok:hitN===0,detail:hitN?`${nPose} holatdan ${hitN} tasida tegib qoladi (${hitEx}) — shpris o‘lchamini tekshiring`:`${nPose} ta holat tekshirildi: shprislar, plastinalar va o‘qlar bir-biriga tegmaydi`});
  const sw=+e.sheetWidth||590,sh=+e.sheetHeight||390,lng=BX1-BX0;CK.push({label:`List o‘lchami`,ok:lng<=Math.max(sw,sh)-8&&2*BZ<=Math.min(sw,sh)-8,detail:`taglik ${G(lng,0)} × ${G(2*BZ,0)} mm`});
- CK.push({label:`Shpris`,ok:!0,detail:`Ø ${G(OD,1)} mm, silindr ${G(LB,0)} mm, yo‘l ${G(SS,0)} mm — 8 ta shpris kerak (4 ta maketda, 4 ta boshqaruvda)`});
+ CK.push({label:`Shpris`,ok:!0,detail:`Ø ${G(OD,1)} mm, silindr ${G(LB,0)} mm, yo‘l ${G(SS,0)} mm — ${SIM?`4 ta shpris kerak (2 ta maketda, 2 ta boshqaruvda)`:`8 ta shpris kerak (4 ta maketda, 4 ta boshqaruvda)`}`});
  const tube=Math.round((BX1-BX0)*1.4/10)*10;
- const bom=[{label:`Shpris`,value:`8 ta × ${e.syr||10} ml (4 ta ijrochi + 4 ta boshqaruv)`},{label:`Shlang`,value:`Ø 3–4 mm (shpris nayiga zich), 4 bo‘lak: ${tube}, ${tube+120}, ${tube+200}, ${tube+280} mm`},{label:`Shtift`,value:`Ø ${G(+e.pin||4,1)} mm yog‘och shtift (yoki M4 bolt + gayka): ${pinRows.map(r=>`${r.pn} ${G(r.len,0)} mm`).join(`, `)}`},{label:`Shayba`,value:`${nWs} ta (kesiladi)`},{label:`Plastik xomut`,value:`2,5 mm × 100 mm — 16 ta`},{label:`Suyuqlik`,value:`suv (oziq-ovqat bo‘yog‘i bilan rangli qilsa chiroyli)`}];
+ const bom=[{label:`Shpris`,value:SIM?`4 ta × ${e.syr||10} ml (2 ta ijrochi + 2 ta boshqaruv)`:`8 ta × ${e.syr||10} ml (4 ta ijrochi + 4 ta boshqaruv)`},{label:`Shlang`,value:`Ø 3–4 mm (shpris nayiga zich), ${SIM?`2 bo‘lak: ${tube}, ${tube+150} mm`:`4 bo‘lak: ${tube}, ${tube+120}, ${tube+200}, ${tube+280} mm`}`},{label:`Shtift`,value:`Ø ${G(+e.pin||4,1)} mm yog‘och shtift (yoki M4 bolt + gayka): ${pinRows.map(r=>`${r.pn} ${G(r.len,0)} mm`).join(`, `)}`},{label:`Shayba`,value:`${nWs} ta (kesiladi)`},{label:`Plastik xomut`,value:`2,5 mm × 100 mm — ${SIM?8:16} ta`},{label:`Suyuqlik`,value:`suv (oziq-ovqat bo‘yog‘i bilan rangli qilsa chiroyli)`}];
  const st=[{stage:0,title:`1. Taglik`,text:`Ikki qovurg‘ani taglik tirqishlariga kiritib yopishtiring. Aylanish halqasini (A4) taglik markazidagi teshikka to‘g‘rilab yopishtiring.`},
   {stage:1,title:`2. Platforma va minora`,text:`Minora plastinalarini (C1, C2) platforma tirqishlariga, orqa bog‘ichni (C3) ular orasiga kiritib yopishtiring. Platformani halqa ustiga qo‘yib, markazdan bolt (S1) o‘tkazing — gaykani qattiq tortmang, platforma erkin aylansin.`},
   {stage:2,title:`3. Shpris ushlagichlari`,text:`Har bir shpris uchun 3 qavat silindr ushlagichi (X) va 3 qavat tovon qisqichini (Y) yopishtiring. Shpris qanotchasini ushlagichning yuqori o‘yig‘iga, tovonini qisqich o‘yig‘iga kiriting va xomut bilan torting. Shprislarni avval suv bilan to‘ldiring: boshqaruv shprisi va ijrochi shprisni shlang bilan ulab, havo pufakchasi qolmasin.`},
@@ -3837,8 +3838,14 @@ function hxaG(e){
   {stage:4,title:`5. Rukoyat`,text:`Rukoyat plastinalari (E1, E2) orasiga bog‘ichni (E3) yopishtiring, ikki yon N teshigiga kalta shtiftlarni zich yopishtiring. Rukoyatni strela uchiga K o‘qi bilan, rukoyat shprisini H va R o‘qlariga ulang.`},
   {stage:5,title:`6. Cho‘mich va bo‘g‘inlar`,text:`Cho‘mich yon devorlari orasiga orqa devor, tub va tishli og‘izni kiritib yopishtiring. Cho‘michni Q o‘qi bilan rukoyat uchiga ulang. Cho‘mich bo‘g‘inlarini (H1, H2) M o‘qiga, yon bo‘g‘inlarni (G1, G2) N shtiftlariga kiydiring va ularni cho‘mich shprisi tovon qisqichi bilan birga J o‘qiga yig‘ing.`},
   {stage:6,title:`7. Boshqaruv pulti`,text:`Ikki tokchani taglik orqasiga yopishtiring, 4 ta boshqaruv shprisini uyalarga yotqizib xomut bilan torting. Shlanglarni ulang: chapdan 1-burilish, 2-strela, 3-rukoyat, 4-cho‘mich. Barcha shtift uchlariga qalpoqchalarni yopishtiring (shayba bilan plastina orasiga yelim tegmasin!). Porshenni itarsangiz — tegishli qism ko‘tariladi/buriladi.`}];
- return{parts,steps:st,drawings:[],summary:[{label:`Model`,value:`Gidravlik ekskavator qo‘li (4 kanal)`},{label:`O‘lcham`,value:`${G(lng,0)} × ${G(2*BZ,0)} mm taglik, qo‘l uzunligi ~${G(KC.Lbm+KC.Ls+50*f,0)} mm`},...bom],checks:CK,
-  extent:{radius:(Math.max(BX1,KC.Lbm+KC.Ls)-BX0)*.36,height:KC.T[1]+KC.Lbm*.7,topRadius:150,steam:!1},glueJoints:30,stageNames:[`Taglik`,`Platforma va minora`,`Shpris ushlagichlari`,`Strela`,`Rukoyat`,`Cho‘mich`,`Boshqaruv pulti`],
+ const stS=[{stage:0,title:`1. Taglik va minora`,text:`Ikki qovurg‘ani taglik tirqishlariga kiritib yopishtiring. Minora plastinalarini (C1, C2) taglikdagi tirqishlarga, orqa bog‘ichni (C3) ular orasiga kiritib yopishtiring.`},
+  {stage:2,title:`2. Shpris ushlagichlari`,text:`Ikkala shpris uchun 3 qavat silindr ushlagichi (X) va 3 qavat tovon qisqichini (Y) yopishtiring. Qanotchani ushlagich o‘yig‘iga, tovonni qisqich o‘yig‘iga kiritib xomut bilan torting. Shprislarni suv bilan to‘ldirib, boshqaruv shprisi bilan shlang orqali ulang — havo qolmasin.`},
+  {stage:2,title:`3. Strela`,text:`Strela plastinalari orasiga bog‘ichni (D3) yopishtiring, strelani minoraga T o‘qi bilan ulang. Strela shprisini U va V o‘qlariga shaybalar bilan markazlab o‘rnating.`},
+  {stage:3,title:`4. Rukoyat`,text:`Rukoyat plastinalari orasiga bog‘ichni (E3) yopishtiring, rukoyatni strela uchiga K o‘qi bilan ulang. Rukoyat shprisini H va R o‘qlariga ulang.`},
+  {stage:4,title:`5. Cho‘mich`,text:`Cho‘mich yon devorlari orasiga orqa devor, tub va tishli og‘izni yopishtiring. Cho‘michni rukoyat uchiga Q va M o‘qlari bilan ulang — ikki o‘q uni qimirlamaydigan qilib ushlaydi.`},
+  {stage:6,title:`6. Boshqaruv pulti`,text:`Ikki tokchani taglik orqasiga yopishtiring, 2 ta boshqaruv shprisini uyalarga yotqizib xomut bilan torting: I — strela, II — rukoyat. Shtift uchlariga qalpoqchalarni yopishtiring (yelim shaybaga tegmasin).`}];
+ return{parts,steps:SIM?stS:st,drawings:[],summary:[{label:`Model`,value:SIM?`Gidravlik ekskavator qo‘li — oddiy (2 kanal)`:`Gidravlik ekskavator qo‘li (4 kanal)`},{label:`O‘lcham`,value:`${G(lng,0)} × ${G(2*BZ,0)} mm taglik, qo‘l uzunligi ~${G(KC.Lbm+KC.Ls+50*f,0)} mm`},...bom],checks:CK,
+  extent:{radius:(Math.max(BX1,KC.Lbm+KC.Ls)-BX0)*.36,height:KC.T[1]+KC.Lbm*.7,topRadius:150,steam:!1},glueJoints:30,stageNames:SIM?[`Taglik va minora`,`—`,`Strela`,`Rukoyat`,`Cho‘mich`,`—`,`Boshqaruv pulti`]:[`Taglik`,`Platforma va minora`,`Shpris ushlagichlari`,`Strela`,`Rukoyat`,`Cho‘mich`,`Boshqaruv pulti`],
   _dbg:{f,GG,L0,SS,rB,rS,rK,rT,pose:[phA,psA,beA,thA],acts:ACT.map(a=>[a.k,+a.L.toFixed(1),+a.s.toFixed(1)]),nWs,pins:pinRows}}}
 var hxaGen={id:`hydraulicArm`,name:`Gidravlik ekskavator qo‘li (shprisli, 4 kanal)`,description:`Shprislar va suv bilan boshqariladigan STEM maket: platforma buriladi, strela ko‘tariladi, rukoyat va cho‘mich egiladi. Har bir harakat — bitta shpris juftligi. Shpris o‘lchami (5/10/20 ml) va o‘q diametri boshqariladi, 3D da holatni o‘zgartirib ko‘rish mumkin.`,status:`ready`,params:hxaPA,defaults:hxaD,presets:hxaPre,validate:e=>[],generate:e=>hxaG({...hxaD,...e})};window.__lmXHXA=hxaGen;
 
